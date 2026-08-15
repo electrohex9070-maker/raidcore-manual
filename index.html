@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raid Core</title>
+<style>
+  :root {
+    --bg: #eef0f2;
+    --surface: #ffffff;
+    --surface-2: #f3f4f6;
+    --slot: #e3e5e9;
+    --border: #d8dadf;
+    --gold: #a9791f;
+    --gold-bright: #8a6416;
+    --ember: #c1500f;
+    --ember-soft: #f0e2d6;
+    --text: #1c1d21;
+    --text-dim: #55575f;
+    --text-faint: #82838c;
+    --good: #2f7a3d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17171b;
+      --surface: #201f24;
+      --surface-2: #26262c;
+      --slot: #17171a;
+      --border: #38373f;
+      --gold: #d4af37;
+      --gold-bright: #f5d76e;
+      --ember: #ff8a3d;
+      --ember-soft: #3a2718;
+      --text: #e8e6df;
+      --text-dim: #a4a3ab;
+      --text-faint: #6f6e77;
+      --good: #6fd483;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17171b;
+    --surface: #201f24;
+    --surface-2: #26262c;
+    --slot: #17171a;
+    --border: #38373f;
+    --gold: #d4af37;
+    --gold-bright: #f5d76e;
+    --ember: #ff8a3d;
+    --ember-soft: #3a2718;
+    --text: #e8e6df;
+    --text-dim: #a4a3ab;
+    --text-faint: #6f6e77;
+    --good: #6fd483;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+  }
+  ::selection { background: var(--gold); color: #17171b; }
+
+  .label {
+    font-family: ui-monospace, "Cascadia Code", "Segoe UI Mono", Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.72rem;
+    color: var(--text-faint);
+  }
+
+  header.cover {
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.12)),
+      var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    padding: 3.2rem 1.5rem 2.4rem;
+  }
+  .cover-inner { max-width: 760px; margin: 0 auto; }
+  .cover-inner .label { color: var(--gold); margin-bottom: 0.9rem; display: block; }
+  h1.title {
+    font-family: "Bahnschrift", "Arial Narrow", system-ui, sans-serif;
+    font-weight: 700;
+    font-stretch: condensed;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    margin: 0 0 0.6rem;
+    text-wrap: balance;
+    line-height: 1.02;
+  }
+  .cover-inner p.tagline {
+    color: var(--text-dim);
+    font-size: 1.05rem;
+    max-width: 46ch;
+    margin: 0;
+  }
+
+  nav.steps {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1.1rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  nav.steps a {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  nav.steps a:hover, nav.steps a:focus-visible { color: var(--gold); }
+  nav.steps a span { color: var(--text-faint); margin-right: 0.35em; }
+
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  section.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    border-radius: 3px;
+    padding: 1.7rem 1.8rem 1.9rem;
+    scroll-margin-top: 1rem;
+  }
+  section.panel .kicker {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    margin-bottom: 0.5rem;
+  }
+  section.panel .kicker .num {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+  section.panel h2 {
+    font-family: "Bahnschrift", "Arial Narrow", system-ui, sans-serif;
+    font-weight: 700;
+    font-stretch: condensed;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    font-size: 1.35rem;
+    margin: 0;
+    text-wrap: balance;
+  }
+  section.panel .dek {
+    color: var(--text-dim);
+    margin: 0.3rem 0 1.2rem;
+    max-width: 62ch;
+  }
+
+  section.panel ul.steps-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  section.panel ul.steps-list li {
+    padding-left: 1.4rem;
+    position: relative;
+    max-width: 62ch;
+  }
+  section.panel ul.steps-list li::before {
+    content: "›";
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  section.panel ul.steps-list li strong { color: var(--text); }
+
+  .callout {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    background: var(--ember-soft);
+    border: 1px solid color-mix(in srgb, var(--ember) 35%, var(--border));
+    border-radius: 3px;
+    padding: 0.75rem 0.95rem;
+    margin-top: 1.1rem;
+    max-width: 62ch;
+  }
+  .callout .dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--ember);
+    margin-top: 0.45rem;
+    flex: none;
+  }
+  .callout p { margin: 0; font-size: 0.92rem; color: var(--text); }
+  .callout p b { color: var(--ember); }
+
+  .recipe-block {
+    display: flex;
+    gap: 1.6rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 1.3rem 0;
+  }
+  .grid3 {
+    display: grid;
+    grid-template-columns: repeat(3, 46px);
+    grid-template-rows: repeat(3, 46px);
+    gap: 3px;
+    background: var(--border);
+    padding: 3px;
+    border-radius: 3px;
+    flex: none;
+  }
+  .grid3 .cell {
+    background: var(--slot);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 0.6rem;
+    line-height: 1.15;
+    color: var(--text-dim);
+    padding: 2px;
+    border-radius: 1px;
+  }
+  .grid3 .cell.filled { color: var(--text); }
+  .grid3 .cell b { display: block; color: var(--gold-bright); font-size: 0.62rem; }
+  .yield {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+  .yield .name { color: var(--text); font-weight: 600; display: block; margin-bottom: 0.15rem; font-size: 0.95rem; font-family: "Segoe UI", system-ui, sans-serif; }
+  .yield .arrow { color: var(--gold); margin: 0 0.3em; }
+
+  .stat-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.2rem;
+  }
+  .stat-chip {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0.3rem 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-chip b { color: var(--gold-bright); font-weight: 600; }
+
+  .interaction-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.2rem;
+    font-size: 0.9rem;
+  }
+  .interaction-table th {
+    text-align: left;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.68rem;
+    color: var(--text-faint);
+    font-weight: 500;
+    padding: 0 0.6rem 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .interaction-table td {
+    padding: 0.55rem 0.6rem 0.55rem 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--text-dim);
+  }
+  .interaction-table tr:last-child td { border-bottom: none; }
+  .interaction-table td.action { color: var(--text); font-weight: 600; white-space: nowrap; }
+
+  .allow-deny { font-weight: 700; font-family: ui-monospace, monospace; font-size: 0.8rem; }
+  .allow { color: var(--good); }
+  .deny { color: var(--ember); }
+
+  footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 1.5rem 3rem;
+    color: var(--text-faint);
+    font-size: 0.82rem;
+  }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-inner">
+    <span class="label">Fabric mod · player's manual</span>
+    <h1 class="title">Raid Core</h1>
+    <p class="tagline">Place a core to claim and protect your base, then build an EMP to break into someone else's. Six mechanics, in the order you'll actually meet them.</p>
+  </div>
+</header>
+
+<nav class="steps">
+  <a href="#core"><span>01</span>The Core</a>
+  <a href="#allies"><span>02</span>Allies</a>
+  <a href="#protection"><span>03</span>Protection</a>
+  <a href="#emp"><span>04</span>The EMP</a>
+  <a href="#stand"><span>05</span>Charging Stand</a>
+  <a href="#picklock"><span>06</span>Picklock</a>
+</nav>
+
+<main>
+
+  <section class="panel" id="core">
+    <div class="kicker"><span class="num">01</span></div>
+    <h2>Place a Core to claim your base</h2>
+    <p class="dek">The Core is a block that protects everything around it — as long as you keep feeding it iron.</p>
+
+    <div class="recipe-block">
+      <div class="grid3">
+        <div class="cell filled">Iron<br>Ingot</div>
+        <div class="cell filled"><b>Netherite</b>Ingot</div>
+        <div class="cell filled">Iron<br>Ingot</div>
+        <div class="cell filled">Iron<br>Ingot</div>
+        <div class="cell filled">Furnace</div>
+        <div class="cell filled">Iron<br>Ingot</div>
+        <div class="cell filled">Iron<br>Ingot</div>
+        <div class="cell filled">Iron<br>Ingot</div>
+        <div class="cell filled">Iron<br>Ingot</div>
+      </div>
+      <div class="yield">
+        <span class="name">Base Core</span>
+        8× Iron Ingot <span class="arrow">+</span> 1× Netherite Ingot <span class="arrow">+</span> 1× Furnace
+      </div>
+    </div>
+
+    <ul class="steps-list">
+      <li><strong>Place it.</strong> Wherever you put it, you're the owner — no one else can claim inside its range.</li>
+      <li><strong>Feed it iron.</strong> Right-click to open its 9-slot inventory and drop in iron ingots — any slot works.</li>
+      <li><strong>Watch it charge.</strong> The front panel fills with a glowing bar as it counts toward its next burn. A light on top blinks green once it's active.</li>
+      <li><strong>Keep it fed.</strong> If it runs dry, the charge bar empties and protection pauses until you refuel it.</li>
+    </ul>
+
+    <div class="stat-row">
+      <span class="stat-chip">Burns <b>16 ingots</b> every <b>72,000 ticks</b> (~1 hour)</span>
+      <span class="stat-chip">Protects a <b>3×3 chunk</b> area centered on the Core</span>
+    </div>
+
+    <div class="callout">
+      <span class="dot"></span>
+      <p>If a raider is inside your claim with an active EMP, the top light switches from its slow green blink to <b>three quick red flashes, then a pause</b> — a raid alert you can spot from a distance.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="allies">
+    <div class="kicker"><span class="num">02</span></div>
+    <h2>Add allies from the Core's menu</h2>
+    <p class="dek">Owners can share access with friends — no one else gets a say.</p>
+    <ul class="steps-list">
+      <li>Right-click the Core to open it. Online players appear in a list on the right.</li>
+      <li>Click a name to make them an ally — it turns <strong style="color:var(--good)">green</strong> once it's confirmed.</li>
+      <li>Click a green name again to remove them.</li>
+      <li>Only the owner sees this working — allies can use the base, but can't manage the list themselves.</li>
+    </ul>
+  </section>
+
+  <section class="panel" id="protection">
+    <div class="kicker"><span class="num">03</span></div>
+    <h2>What an active Core actually protects</h2>
+    <p class="dek">While fueled, the claim locks down blocks and non-hostile mobs for everyone but the owner and allies.</p>
+
+    <table class="interaction-table">
+      <thead>
+        <tr><th>Inside the zone</th><th>Owner / ally</th><th>Anyone else</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="action">Place / break blocks</td><td class="allow-deny allow">Allowed</td><td class="allow-deny deny">Blocked</td></tr>
+        <tr><td class="action">Open doors, levers, containers</td><td class="allow-deny allow">Allowed</td><td class="allow-deny deny">Blocked</td></tr>
+        <tr><td class="action">Attack tamed animals &amp; villagers</td><td class="allow-deny allow">Allowed</td><td class="allow-deny deny">Blocked</td></tr>
+        <tr><td class="action">Break a chest</td><td class="allow-deny allow">Allowed</td><td class="allow-deny deny">Blocked — even with an EMP</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <span class="dot"></span>
+      <p>Get close to the edge and you'll see a faint line of particles tracing the boundary — that's the only visible sign a claim is there.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="emp">
+    <div class="kicker"><span class="num">04</span></div>
+    <h2>Build an EMP to raid someone else's base</h2>
+    <p class="dek">A handheld device that lets you punch through another Core's protection — within limits.</p>
+
+    <div class="recipe-block">
+      <div class="grid3">
+        <div class="cell"></div>
+        <div class="cell filled">Iron<br>Ingot</div>
+        <div class="cell"></div>
+        <div class="cell filled">Iron<br>Ingot</div>
+        <div class="cell filled"><b>Netherite</b>Ingot</div>
+        <div class="cell filled">Iron<br>Ingot</div>
+        <div class="cell"></div>
+        <div class="cell filled">Redstone</div>
+        <div class="cell filled">Redstone</div>
+      </div>
+      <div class="yield">
+        <span class="name">EMP</span>
+        4× Iron Ingot <span class="arrow">+</span> 2× Redstone <span class="arrow">+</span> 1× Netherite Ingot <span class="arrow">·</span> shapeless, any arrangement
+      </div>
+    </div>
+
+    <ul class="steps-list">
+      <li><strong>Hold it and right-click on nothing</strong> (open air) to switch on raid mode.</li>
+      <li><strong>Walk into a claim.</strong> While raid mode is on, you can place, break, and interact with blocks there — same as the owner can.</li>
+      <li><strong>Chests still say no.</strong> Raid mode doesn't open them — that needs a Picklock (below).</li>
+      <li><strong>Watch your charge.</strong> It drains while raid mode is on and turns itself off at zero.</li>
+    </ul>
+
+    <div class="stat-row">
+      <span class="stat-chip"><b>100</b> max charge</span>
+      <span class="stat-chip">Drains to <b>0</b> in <b>5 min</b> of active use</span>
+      <span class="stat-chip">Refills only on a <b>Charging Stand</b></span>
+    </div>
+  </section>
+
+  <section class="panel" id="stand">
+    <div class="kicker"><span class="num">05</span></div>
+    <h2>Recharge and customize it on a Charging Stand</h2>
+    <p class="dek">A small dock that holds one EMP at a time — everything here is a direct right-click, no menu.</p>
+
+    <div class="recipe-block">
+      <div class="grid3">
+        <div class="cell filled">Iron<br>Ingot</div>
+        <div class="cell filled">Iron<br>Ingot</div>
+        <div class="cell filled">Iron<br>Ingot</div>
+        <div class="cell filled">Iron<br>Ingot</div>
+        <div class="cell filled">Redstone</div>
+        <div class="cell filled">Iron<br>Ingot</div>
+        <div class="cell filled">Iron<br>Ingot</div>
+        <div class="cell filled">Iron<br>Ingot</div>
+        <div class="cell filled">Iron<br>Ingot</div>
+      </div>
+      <div class="yield">
+        <span class="name">Charging Stand</span>
+        8× Iron Ingot <span class="arrow">+</span> 1× Redstone
+      </div>
+    </div>
+
+    <table class="interaction-table">
+      <thead><tr><th>Right-click the stand while holding&hellip;</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><td class="action">An EMP</td><td>Docks it — you'll see the actual device sitting on top.</td></tr>
+        <tr><td class="action">Nothing (empty hand)</td><td>Undocks it back into your inventory.</td></tr>
+        <tr><td class="action">Any dye</td><td>Recolors the docked EMP's body.</td></tr>
+        <tr><td class="action">A Picklock</td><td>Consumes it, adds 1 picklock charge to the EMP.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="stat-row">
+      <span class="stat-chip">A full recharge (0→100) takes <b>1 hour</b> docked</span>
+      <span class="stat-chip">Also gives the docked EMP a gentle <b>float</b>, and a <b>glisten</b> once full</span>
+    </div>
+  </section>
+
+  <section class="panel" id="picklock">
+    <div class="kicker"><span class="num">06</span></div>
+    <h2>Craft Picklocks to get into chests</h2>
+    <p class="dek">The one thing raid mode can't do on its own — this finishes the job.</p>
+
+    <div class="recipe-block">
+      <div class="grid3">
+        <div class="cell"></div>
+        <div class="cell filled"><b>Diamond</b></div>
+        <div class="cell"></div>
+        <div class="cell filled">Gold<br>Ingot</div>
+        <div class="cell filled">Redstone</div>
+        <div class="cell filled">Gold<br>Ingot</div>
+        <div class="cell"></div>
+        <div class="cell filled">Redstone</div>
+        <div class="cell filled">Redstone</div>
+      </div>
+      <div class="yield">
+        <span class="name">Picklock</span>
+        1× Diamond <span class="arrow">+</span> 2× Gold Ingot <span class="arrow">+</span> 3× Redstone <span class="arrow">·</span> shapeless
+      </div>
+    </div>
+
+    <ul class="steps-list">
+      <li>Load one or more onto your EMP at a Charging Stand (see above).</li>
+      <li>Right-click a protected chest — if the EMP has a charge loaded, it opens and you loot it.</li>
+      <li>Each open costs <strong>1 picklock charge</strong>. The chest stays intact — you're unlocking it, not breaking it.</li>
+      <li>Works whether or not raid mode is currently switched on.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  Raid Core · player's manual
+</footer>
+
+</body>
+</html>
