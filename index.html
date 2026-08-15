@@ -237,7 +237,8 @@
     border-radius: 1px;
   }
   .grid3 .cell.filled { color: var(--text); }
-  .grid3 .cell b { display: block; color: var(--gold-bright); font-size: 0.62rem; }
+  .grid3 .cell .item-icon { width: 30px; height: 30px; }
+  .grid3 .cell.highlight { box-shadow: inset 0 0 0 2px var(--gold-bright); border-radius: 2px; }
   .yield {
     font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
     font-size: 0.85rem;
@@ -305,6 +306,39 @@
 </head>
 <body>
 
+<svg style="display:none" aria-hidden="true">
+  <symbol id="ic-iron" viewBox="0 0 16 16">
+    <polygon points="3,5 13,5 15,7 15,9 13,11 3,11 1,9 1,7" fill="#c7c7c7"/>
+    <rect x="2.2" y="5.6" width="11.6" height="1.4" fill="#f4f4f4"/>
+    <rect x="2.2" y="9" width="11.6" height="1.4" fill="#8f8f8f"/>
+  </symbol>
+  <symbol id="ic-gold" viewBox="0 0 16 16">
+    <polygon points="3,5 13,5 15,7 15,9 13,11 3,11 1,9 1,7" fill="#e3b73c"/>
+    <rect x="2.2" y="5.6" width="11.6" height="1.4" fill="#ffe9a0"/>
+    <rect x="2.2" y="9" width="11.6" height="1.4" fill="#9c6e17"/>
+  </symbol>
+  <symbol id="ic-netherite" viewBox="0 0 16 16">
+    <polygon points="3,5 13,5 15,7 15,9 13,11 3,11 1,9 1,7" fill="#453f4c"/>
+    <rect x="2.2" y="5.6" width="11.6" height="1.4" fill="#6d6476"/>
+    <rect x="2.2" y="9" width="11.6" height="1.4" fill="#2a2530"/>
+  </symbol>
+  <symbol id="ic-diamond" viewBox="0 0 16 16">
+    <polygon points="8,2 13,7 8,14 3,7" fill="#4fd6dd"/>
+    <polygon points="8,2 13,7 8,7" fill="#baf5f7"/>
+    <polygon points="8,7 13,7 8,14" fill="#218890"/>
+  </symbol>
+  <symbol id="ic-redstone" viewBox="0 0 16 16">
+    <polygon points="8,3 10,6 13,7 10,9 8,13 6,9 3,7 6,6" fill="#c21f14"/>
+    <circle cx="8" cy="7.5" r="1.6" fill="#ff5a3c"/>
+  </symbol>
+  <symbol id="ic-furnace" viewBox="0 0 16 16">
+    <rect x="2" y="2" width="12" height="12" fill="#8a8a8a"/>
+    <rect x="2" y="2" width="12" height="2.5" fill="#a8a8a8"/>
+    <rect x="4.5" y="7" width="7" height="5" fill="#141416"/>
+    <rect x="4.5" y="7" width="7" height="1.2" fill="#3a3a3d"/>
+  </symbol>
+</svg>
+
 <header class="cover">
   <div class="cover-inner">
     <span class="label">Fabric mod · player's manual</span>
@@ -331,15 +365,15 @@
 
     <div class="recipe-block">
       <div class="grid3">
-        <div class="cell filled">Iron<br>Ingot</div>
-        <div class="cell filled"><b>Netherite</b>Ingot</div>
-        <div class="cell filled">Iron<br>Ingot</div>
-        <div class="cell filled">Iron<br>Ingot</div>
-        <div class="cell filled">Furnace</div>
-        <div class="cell filled">Iron<br>Ingot</div>
-        <div class="cell filled">Iron<br>Ingot</div>
-        <div class="cell filled">Iron<br>Ingot</div>
-        <div class="cell filled">Iron<br>Ingot</div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-iron"/></svg></div>
+        <div class="cell filled highlight"><svg class="item-icon"><use href="#ic-netherite"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-iron"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-iron"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-furnace"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-iron"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-iron"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-iron"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-iron"/></svg></div>
       </div>
       <div class="yield">
         <span class="name">Base Core</span>
@@ -408,14 +442,14 @@
     <div class="recipe-block">
       <div class="grid3">
         <div class="cell"></div>
-        <div class="cell filled">Iron<br>Ingot</div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-iron"/></svg></div>
         <div class="cell"></div>
-        <div class="cell filled">Iron<br>Ingot</div>
-        <div class="cell filled"><b>Netherite</b>Ingot</div>
-        <div class="cell filled">Iron<br>Ingot</div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-iron"/></svg></div>
+        <div class="cell filled highlight"><svg class="item-icon"><use href="#ic-netherite"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-iron"/></svg></div>
         <div class="cell"></div>
-        <div class="cell filled">Redstone</div>
-        <div class="cell filled">Redstone</div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-redstone"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-redstone"/></svg></div>
       </div>
       <div class="yield">
         <span class="name">EMP</span>
@@ -444,15 +478,15 @@
 
     <div class="recipe-block">
       <div class="grid3">
-        <div class="cell filled">Iron<br>Ingot</div>
-        <div class="cell filled">Iron<br>Ingot</div>
-        <div class="cell filled">Iron<br>Ingot</div>
-        <div class="cell filled">Iron<br>Ingot</div>
-        <div class="cell filled">Redstone</div>
-        <div class="cell filled">Iron<br>Ingot</div>
-        <div class="cell filled">Iron<br>Ingot</div>
-        <div class="cell filled">Iron<br>Ingot</div>
-        <div class="cell filled">Iron<br>Ingot</div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-iron"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-iron"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-iron"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-iron"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-redstone"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-iron"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-iron"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-iron"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-iron"/></svg></div>
       </div>
       <div class="yield">
         <span class="name">Charging Stand</span>
@@ -484,14 +518,14 @@
     <div class="recipe-block">
       <div class="grid3">
         <div class="cell"></div>
-        <div class="cell filled"><b>Diamond</b></div>
+        <div class="cell filled highlight"><svg class="item-icon"><use href="#ic-diamond"/></svg></div>
         <div class="cell"></div>
-        <div class="cell filled">Gold<br>Ingot</div>
-        <div class="cell filled">Redstone</div>
-        <div class="cell filled">Gold<br>Ingot</div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-gold"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-redstone"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-gold"/></svg></div>
         <div class="cell"></div>
-        <div class="cell filled">Redstone</div>
-        <div class="cell filled">Redstone</div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-redstone"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-redstone"/></svg></div>
       </div>
       <div class="yield">
         <span class="name">Picklock</span>
