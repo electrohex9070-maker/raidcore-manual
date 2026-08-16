@@ -356,7 +356,7 @@
       <span class="label">Server IP</span>
       <code>mc.alexharman1.com</code>
     </div>
-    <a class="download-btn" href="https://github.com/electrohex9070-maker/raidcore-manual/releases/download/v0.1.0/raidcore-0.1.0.jar">Download Mod &middot; v0.1.0</a>
+    <a class="download-btn" href="https://github.com/electrohex9070-maker/raidcore-manual/releases/download/v0.1.1/raidcore-0.1.1.jar">Download Mod &middot; v0.1.1</a>
   </div>
 </div>
 
@@ -391,13 +391,18 @@
     <rect x="4.5" y="7" width="7" height="5" fill="#141416"/>
     <rect x="4.5" y="7" width="7" height="1.2" fill="#3a3a3d"/>
   </symbol>
+  <symbol id="ic-picklock" viewBox="0 0 16 16">
+    <polygon points="3,13 5,11 11,5 12,4 13,5 12,6 6,12 4,14" fill="#9a9aa0"/>
+    <rect x="3" y="12" width="2" height="2" fill="#d9a441"/>
+    <rect x="9.5" y="3.5" width="3" height="3" fill="#4fd6dd"/>
+  </symbol>
 </svg>
 
 <header class="cover">
   <div class="cover-inner">
     <span class="label">Fabric mod · player's manual</span>
     <h1 class="title">Raid Core</h1>
-    <p class="tagline">Place a core to claim and protect your base, then build an EMP to break into someone else's. Six mechanics, in the order you'll actually meet them.</p>
+    <p class="tagline">Place a core to claim and protect your base, then build an EMP to break into someone else's. Eight mechanics, in the order you'll actually meet them.</p>
   </div>
 </header>
 
@@ -408,6 +413,8 @@
   <a href="#emp"><span>04</span>The EMP</a>
   <a href="#stand"><span>05</span>Charging Stand</a>
   <a href="#picklock"><span>06</span>Picklock</a>
+  <a href="#codepad"><span>07</span>Code Pad</a>
+  <a href="#worldrules"><span>08</span>World Rules</a>
 </nav>
 
 <main>
@@ -445,6 +452,7 @@
     <div class="stat-row">
       <span class="stat-chip">Burns <b>16 ingots</b> every <b>72,000 ticks</b> (~1 hour)</span>
       <span class="stat-chip">Protects a <b>3×3 chunk</b> area centered on the Core</span>
+      <span class="stat-chip">Must be placed within <b>10 blocks</b> of the surface</span>
     </div>
 
     <div class="callout">
@@ -555,6 +563,7 @@
         <tr><td class="action">Nothing (empty hand)</td><td>Undocks it back into your inventory.</td></tr>
         <tr><td class="action">Any dye</td><td>Recolors the docked EMP's body.</td></tr>
         <tr><td class="action">A Picklock</td><td>Consumes it, adds 1 picklock charge to the EMP.</td></tr>
+        <tr><td class="action">An Lhack</td><td>Consumes it, adds 1 lhack charge to the EMP — separate from picklock charges.</td></tr>
       </tbody>
     </table>
 
@@ -592,6 +601,82 @@
       <li>Right-click a protected chest — if the EMP has a charge loaded, it opens and you loot it.</li>
       <li>Each open costs <strong>1 picklock charge</strong>. The chest stays intact — you're unlocking it, not breaking it.</li>
       <li>Works whether or not raid mode is currently switched on.</li>
+    </ul>
+
+    <div class="callout">
+      <span class="dot"></span>
+      <p>Doesn't work on a chest guarded by a <b>Code Pad</b> — that needs an Lhack instead. See below.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="codepad">
+    <div class="kicker"><span class="num">07</span></div>
+    <h2>Code Pads lock a chest down harder</h2>
+    <p class="dek">A step up from a plain protected chest — picklocks won't touch it, only a proper hack will.</p>
+
+    <div class="recipe-block">
+      <div class="grid3">
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-iron"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-iron"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-iron"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-iron"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-gold"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-redstone"/></svg></div>
+        <div class="cell"></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-redstone"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-redstone"/></svg></div>
+      </div>
+      <div class="yield">
+        <span class="name">Code Pad</span>
+        4× Iron Ingot <span class="arrow">+</span> 3× Redstone <span class="arrow">+</span> 1× Gold Ingot <span class="arrow">·</span> shapeless
+      </div>
+    </div>
+
+    <ul class="steps-list">
+      <li><strong>Place it directly against a chest face.</strong> It needs a chest right behind it, or it refuses to place.</li>
+      <li><strong>It replaces the picklock bypass entirely</strong> — a picklock-loaded EMP does nothing on a Code-Pad-guarded chest.</li>
+      <li>Owners and allies aren't affected — just open the chest itself as normal.</li>
+    </ul>
+
+    <div class="recipe-block">
+      <div class="grid3">
+        <div class="cell filled highlight"><svg class="item-icon"><use href="#ic-diamond"/></svg></div>
+        <div class="cell filled highlight"><svg class="item-icon"><use href="#ic-netherite"/></svg></div>
+        <div class="cell filled highlight"><svg class="item-icon"><use href="#ic-diamond"/></svg></div>
+        <div class="cell filled highlight"><svg class="item-icon"><use href="#ic-diamond"/></svg></div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-picklock"/></svg></div>
+        <div class="cell filled highlight"><svg class="item-icon"><use href="#ic-diamond"/></svg></div>
+        <div class="cell filled highlight"><svg class="item-icon"><use href="#ic-diamond"/></svg></div>
+        <div class="cell filled highlight"><svg class="item-icon"><use href="#ic-diamond"/></svg></div>
+        <div class="cell filled highlight"><svg class="item-icon"><use href="#ic-diamond"/></svg></div>
+      </div>
+      <div class="yield">
+        <span class="name">Lhack</span>
+        1× Picklock <span class="arrow">+</span> 7× Diamond <span class="arrow">+</span> 1× Netherite Ingot <span class="arrow">·</span> shaped, exact layout
+      </div>
+    </div>
+
+    <ul class="steps-list">
+      <li>Load it onto your EMP at a Charging Stand, same as a Picklock — it gets its own separate charge count.</li>
+      <li>Right-click the Code Pad with a charged EMP and <strong>hold</strong> — a 5-second hack begins with an action-bar progress readout.</li>
+      <li>Walking too far away or letting go early cancels for free — no charge lost.</li>
+      <li>Finishing costs <strong>1 lhack charge</strong> either way, then rolls a small chance to fail.</li>
+    </ul>
+
+    <div class="stat-row">
+      <span class="stat-chip"><b>5 second</b> hack time</span>
+      <span class="stat-chip"><b>3%</b> chance to fail per attempt</span>
+      <span class="stat-chip">Success opens the chest immediately</span>
+    </div>
+  </section>
+
+  <section class="panel" id="worldrules">
+    <div class="kicker"><span class="num">08</span></div>
+    <h2>A couple of places are off-limits to everyone</h2>
+    <p class="dek">Server-wide rules that apply no matter who owns what.</p>
+    <ul class="steps-list">
+      <li><strong>The Nether roof.</strong> Above the Nether's flat bedrock ceiling is out of bounds — reach it and you're teleported straight back to wherever you last stood, instantly.</li>
+      <li><strong>Deep or sky bases.</strong> A Core more than 10 blocks above or below the surface won't place at all, in any dimension — see the Core section above.</li>
     </ul>
   </section>
 
