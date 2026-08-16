@@ -71,6 +71,50 @@
     color: var(--text-faint);
   }
 
+  .server-bar {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .server-bar-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0.7rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .server-ip {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .server-ip .label { color: var(--gold); }
+  .server-ip code {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--slot);
+    padding: 0.2rem 0.6rem;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+  }
+  .download-btn {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #17171b;
+    background: var(--gold);
+    padding: 0.5rem 1rem;
+    border-radius: 3px;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .download-btn:hover { background: var(--gold-bright); }
+
   header.cover {
     background:
       linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.12)),
@@ -305,6 +349,16 @@
 </style>
 </head>
 <body>
+
+<div class="server-bar">
+  <div class="server-bar-inner">
+    <div class="server-ip">
+      <span class="label">Server IP</span>
+      <code>mc.alexharman1.com</code>
+    </div>
+    <a class="download-btn" href="https://manual.alexharman1.com/raidcore-0.1.0.jar" download="raidcore-0.1.0.jar">Download Mod &middot; v0.1.0</a>
+  </div>
+</div>
 
 <svg style="display:none" aria-hidden="true">
   <symbol id="ic-iron" viewBox="0 0 16 16">
