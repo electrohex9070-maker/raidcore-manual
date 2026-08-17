@@ -346,6 +346,32 @@
     color: var(--text-faint);
     font-size: 0.82rem;
   }
+
+  nav.steps a.nav-patch { color: var(--gold); font-weight: 600; }
+  nav.steps a.nav-patch:hover, nav.steps a.nav-patch:focus-visible { color: var(--gold-bright); }
+  .patch-version {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    margin: 1.6rem 0 0.6rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+  }
+  .patch-version:first-of-type { margin-top: 0.4rem; padding-top: 0; border-top: none; }
+  .patch-version .ver {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    font-variant-numeric: tabular-nums;
+  }
+  .patch-version .tagline {
+    color: var(--text-faint);
+    font-size: 0.82rem;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
 </style>
 </head>
 <body>
@@ -356,7 +382,7 @@
       <span class="label">Server IP</span>
       <code>mc.alexharman1.com</code>
     </div>
-    <a class="download-btn" href="https://github.com/electrohex9070-maker/raidcore-manual/releases/download/v0.1.3/raidcore-0.1.3.jar">Download Mod &middot; v0.1.3</a>
+    <a class="download-btn" href="https://github.com/electrohex9070-maker/raidcore-manual/releases/download/v0.1.4/raidcore-0.1.4.jar">Download Mod &middot; v0.1.4</a>
   </div>
 </div>
 
@@ -415,6 +441,7 @@
   <a href="#picklock"><span>06</span>Picklock</a>
   <a href="#codepad"><span>07</span>Code Pad</a>
   <a href="#worldrules"><span>08</span>World Rules</a>
+  <a class="nav-patch" href="#patchnotes">Patch Notes</a>
 </nav>
 
 <main>
@@ -636,6 +663,7 @@
       <li><strong>Place it directly against a chest face.</strong> It needs a chest right behind it, or it refuses to place.</li>
       <li><strong>It replaces the picklock bypass entirely</strong> — a picklock-loaded EMP does nothing on a Code-Pad-guarded chest.</li>
       <li>Owners and allies aren't affected — just open the chest itself as normal.</li>
+      <li><strong>Moving it is easy for owners:</strong> mine it off with any pickaxe and it drops itself. Raiders can't break it — not even with an active EMP — so the only way through is the hack below.</li>
     </ul>
 
     <div class="recipe-block">
@@ -677,6 +705,47 @@
     <ul class="steps-list">
       <li><strong>The Nether roof.</strong> Above the Nether's flat bedrock ceiling is out of bounds — reach it and you're teleported straight back to wherever you last stood, instantly.</li>
       <li><strong>Deep or sky bases.</strong> A Core more than 10 blocks above or below the surface won't place at all, in any dimension — see the Core section above.</li>
+    </ul>
+  </section>
+
+  <section class="panel" id="patchnotes">
+    <div class="kicker"><span class="num">✦</span></div>
+    <h2>Patch Notes</h2>
+    <p class="dek">Everything that's changed, newest first. The download button at the top always serves the latest version.</p>
+
+    <div class="patch-version"><span class="ver">v0.1.4</span><span class="tagline">Code Pad cleanup</span></div>
+    <ul class="steps-list">
+      <li>Code Pads can now be mined off by the claim owner (and allies) with any pickaxe, and drop themselves as an item — previously they broke slowly and were destroyed with no drop.</li>
+      <li>Raiders can no longer break a Code Pad using the EMP raid-mode bypass. The pad is protected like the chest it guards — the only way through is an Lhack hack.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.3</span><span class="tagline">Charging Stand fix</span></div>
+    <ul class="steps-list">
+      <li>Fixed the docked EMP on the Charging Stand flickering between visible and invisible (and appearing to spin) about 5 times per second. The docked EMP now stays visible and floats gently as intended.</li>
+      <li>If you played an earlier version, run <strong>/kill @e[type=minecraft:item_display]</strong> once after updating to clean up stray invisible display entities the old bug left behind — charging stands recreate their own displays automatically.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.2</span><span class="tagline">Visual fixes</span></div>
+    <ul class="steps-list">
+      <li>Fixed the docked EMP disappearing from the Charging Stand after reloading the world, until the game noticed and respawned it a few seconds later.</li>
+      <li>Shrunk the Code Pad's physical size to 1/8 of its previous volume — a small centered keypad panel instead of a full-face plate.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.1</span><span class="tagline">Code Pads &amp; Lhacks</span></div>
+    <ul class="steps-list">
+      <li>Added the Code Pad — a placeable panel that locks a chest down harder than standard protection. Picklocks don't work on a Code-Pad-guarded chest.</li>
+      <li>Added the Lhack — crafted from a Picklock ringed with diamonds and a netherite ingot on top. Load it onto your EMP to hack Code Pads: a 5-second hold with a progress bar and a 3% fail chance.</li>
+      <li>Picklock and Lhack charges are now separate standalone pools on the EMP, independent of the raid-mode charge timer.</li>
+      <li>Cores can now only be placed within 10 blocks of the surface, in any dimension.</li>
+      <li>The Nether roof (above the bedrock ceiling) is now off-limits — players who reach it are teleported back to their last safe position.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.0</span><span class="tagline">First release</span></div>
+    <ul class="steps-list">
+      <li>The Core: place it, feed it iron, and it claims and protects a 3×3 chunk area — blocks, containers, and friendly mobs — with an ally list managed from its menu.</li>
+      <li>The EMP: a handheld raiding device that bypasses block protection while its charge lasts, with a raid siren and a red alert flash on the victim's Core.</li>
+      <li>The Charging Stand: docks one EMP to slowly recharge it, shows the device floating on top, and accepts dyes to recolor it.</li>
+      <li>The Picklock: loaded into a docked EMP, each charge opens one protected chest without breaking it.</li>
     </ul>
   </section>
 
