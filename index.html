@@ -382,7 +382,7 @@
       <span class="label">Server IP</span>
       <code>mc.alexharman1.com</code>
     </div>
-    <a class="download-btn" href="https://github.com/electrohex9070-maker/raidcore-manual/releases/download/v0.1.5/raidcore-0.1.5.jar">Download Mod &middot; v0.1.5</a>
+    <a class="download-btn" href="https://github.com/electrohex9070-maker/raidcore-manual/releases/download/v0.1.6/raidcore-0.1.6.jar">Download Mod &middot; v0.1.6</a>
   </div>
 </div>
 
@@ -555,7 +555,7 @@
 
     <div class="stat-row">
       <span class="stat-chip"><b>100</b> max charge</span>
-      <span class="stat-chip">Drains to <b>0</b> in <b>5 min</b> of active use</span>
+      <span class="stat-chip">Drains only <b>inside enemy claims</b> &middot; ~5 min of active use</span>
       <span class="stat-chip">Refills only on a <b>Charging Stand</b></span>
     </div>
   </section>
@@ -587,7 +587,7 @@
       <thead><tr><th>Right-click the stand while holding&hellip;</th><th>What happens</th></tr></thead>
       <tbody>
         <tr><td class="action">An EMP</td><td>Docks it — you'll see the actual device sitting on top.</td></tr>
-        <tr><td class="action">Nothing (empty hand)</td><td>Undocks it back into your inventory.</td></tr>
+        <tr><td class="action">Anything else (or empty hand)</td><td>Undocks it back into your inventory.</td></tr>
         <tr><td class="action">Any dye</td><td>Recolors the docked EMP's body.</td></tr>
         <tr><td class="action">A Picklock</td><td>Consumes it, adds 1 picklock charge to the EMP.</td></tr>
         <tr><td class="action">An Lhack</td><td>Consumes it, adds 1 lhack charge to the EMP — separate from picklock charges.</td></tr>
@@ -664,6 +664,7 @@
       <li><strong>It replaces the picklock bypass entirely</strong> — a picklock-loaded EMP does nothing on a Code-Pad-guarded chest.</li>
       <li>Owners and allies aren't affected — just open the chest itself as normal.</li>
       <li><strong>Moving it is easy for owners:</strong> mine it off with any pickaxe and it drops itself. Raiders can't break it — not even with an active EMP — so the only way through is the hack below.</li>
+      <li><strong>It keeps up with you:</strong> break the chest and the pad pops off as an item instead of floating there, and one pad guards <em>both</em> halves of a double chest.</li>
     </ul>
 
     <div class="recipe-block">
@@ -712,6 +713,16 @@
     <div class="kicker"><span class="num">✦</span></div>
     <h2>Patch Notes</h2>
     <p class="dek">Everything that's changed, newest first. The download button at the top always serves the latest version.</p>
+
+    <div class="patch-version"><span class="ver">v0.1.6</span><span class="tagline">Cleanup &amp; the Mona Lisa</span></div>
+    <ul class="steps-list">
+      <li>The Base Core and Charging Stand now drop themselves when mined with any pickaxe — previously both broke slowly and were destroyed with nothing returned.</li>
+      <li>A Code Pad now pops off and drops itself when the chest it guards is broken, instead of floating in the air guarding nothing.</li>
+      <li>Double chests are now fully guarded by a single Code Pad — picklocking the other half no longer bypasses the pad.</li>
+      <li>EMP raid mode now only drains charge while you're inside someone else's active claim — forgetting it on no longer empties the battery.</li>
+      <li>The Charging Stand now undocks the EMP when right-clicked with anything in hand, not just an empty hand.</li>
+      <li>New: the <strong>Mona Lisa</strong> is a placeable 2×3 painting — an original pixel-art rendition. It joins the random pool whenever you place a painting with room for 2×3.</li>
+    </ul>
 
     <div class="patch-version"><span class="ver">v0.1.5</span><span class="tagline">Stalker Steve</span></div>
     <ul class="steps-list">
