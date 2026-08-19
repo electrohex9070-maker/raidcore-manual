@@ -382,7 +382,7 @@
       <span class="label">Server IP</span>
       <code>mc.alexharman1.com</code>
     </div>
-    <a class="download-btn" href="https://github.com/electrohex9070-maker/raidcore-manual/releases/download/v0.1.9/raidcore-0.1.9.jar">Download Mod &middot; v0.1.9</a>
+    <a class="download-btn" href="https://github.com/electrohex9070-maker/raidcore-manual/releases/download/v0.1.10/raidcore-0.1.10.jar">Download Mod &middot; v0.1.10</a>
   </div>
 </div>
 
@@ -442,6 +442,7 @@
   <a href="#codepad"><span>07</span>Code Pad</a>
   <a href="#worldrules"><span>08</span>World Rules</a>
   <a href="#tasks"><span>09</span>Tasks</a>
+  <a href="#cards"><span>10</span>Cards</a>
   <a class="nav-patch" href="#patchnotes">Patch Notes</a>
 </nav>
 
@@ -723,7 +724,8 @@
       <li><strong>Finished tasks get crossed out</strong> in the journal, with each task's rewards bulleted underneath in purple.</li>
       <li><strong>Lost the book?</strong> Type <strong>/journaltasks</strong> for a fresh copy with your current progress — once per hour.</li>
       <li><strong>Task 3 is the same for everyone:</strong> wear a full set of netherite armour — helmet, chestplate, leggings and boots at once. Trims and enchantments don't matter.</li>
-      <li>Tasks 4–6 are still sealed... they'll be revealed in a future update.</li>
+      <li><strong>Task 4 is sealed.</strong> Its page in the journal is scrambled into unreadable glyphs until tasks 1, 2 and 3 are all finished — then it resolves, and sends you to the <a href="#cards" style="color:var(--gold)">card binder</a>.</li>
+      <li>Tasks 5–6 are still sealed... they'll be revealed in a future update.</li>
     </ul>
 
     <div class="stat-row">
@@ -756,10 +758,47 @@
     </div>
   </section>
 
+  <section class="panel" id="cards">
+    <div class="kicker"><span class="num">10</span></div>
+    <h2>The Card Binder</h2>
+    <p class="dek">Fifty-two slots, one collection, and a treasure card at the end of it.</p>
+
+    <ul class="steps-list">
+      <li><strong>Type /book</strong> to summon your binder. It holds cards <strong>#0 through #50</strong>, plus a single treasure card in the last slot.</li>
+      <li><strong>Collected cards</strong> show their name in their rarity's colour. Everything still missing sits as a grey <strong>???</strong> slot, so you always know what's left.</li>
+      <li>The binder is <strong>look-only</strong> — cards can't be pulled out, swapped, or dropped.</li>
+      <li>Opening it for the first time completes <strong>Task 4</strong>.</li>
+    </ul>
+
+    <table class="interaction-table">
+      <thead><tr><th>Rarity</th><th>Cards</th></tr></thead>
+      <tbody>
+        <tr><td class="action" style="color:#5b8cff">Rare</td><td>30 cards — the everyday finds</td></tr>
+        <tr><td class="action" style="color:#c77dff">Legendary</td><td>15 cards — the hard-won ones</td></tr>
+        <tr><td class="action" style="color:#ff5a5a">Exotic</td><td>6 cards — including the mod's own raiding gear</td></tr>
+        <tr><td class="action" style="color:#e8b53d">Treasure</td><td>1 card — the Sovereign Core</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <span class="dot"></span>
+      <p>Cards don't drop from anything yet — how you find them is still being designed. For now, operators can hand them out with <b>/card grant &lt;0-51&gt; [player]</b>.</p>
+    </div>
+  </section>
+
   <section class="panel" id="patchnotes">
     <div class="kicker"><span class="num">✦</span></div>
     <h2>Patch Notes</h2>
     <p class="dek">Everything that's changed, newest first. The download button at the top always serves the latest version.</p>
+
+    <div class="patch-version"><span class="ver">v0.1.10</span><span class="tagline">The Card Binder</span></div>
+    <ul class="steps-list">
+      <li>New: the <strong>card binder</strong>. Type <strong>/book</strong> to open a 52-slot album holding cards #0–#50 plus one treasure card.</li>
+      <li>Four rarities — <strong>Rare</strong> (blue), <strong>Legendary</strong> (purple), <strong>Exotic</strong> (red) and the single <strong>Treasure</strong> card (gold). Missing cards show as grey "???" slots.</li>
+      <li><strong>Task 4</strong> is opening your binder for the first time — and its journal page stays scrambled into unreadable glyphs until tasks 1–3 are all done.</li>
+      <li>Card drop sources aren't in yet; operators can use <strong>/card grant &lt;0-51&gt; [player]</strong> in the meantime.</li>
+      <li>Fixed: the journal no longer asks anyone to kill "500 Sheeps".</li>
+    </ul>
 
     <div class="patch-version"><span class="ver">v0.1.9</span><span class="tagline">Task 3</span></div>
     <ul class="steps-list">
