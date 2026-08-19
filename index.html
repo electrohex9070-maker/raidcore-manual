@@ -382,7 +382,7 @@
       <span class="label">Server IP</span>
       <code>mc.alexharman1.com</code>
     </div>
-    <a class="download-btn" href="https://github.com/electrohex9070-maker/raidcore-manual/releases/download/v0.1.7/raidcore-0.1.7.jar">Download Mod &middot; v0.1.7</a>
+    <a class="download-btn" href="https://github.com/electrohex9070-maker/raidcore-manual/releases/download/v0.1.8/raidcore-0.1.8.jar">Download Mod &middot; v0.1.8</a>
   </div>
 </div>
 
@@ -717,8 +717,9 @@
 
     <ul class="steps-list">
       <li><strong>Task 1: Kill 500 of your mob.</strong> Everyone gets a different one, drawn from the friendly and hostile mobs that roam the surface. Rolled an Enderman? Your goal is 250 instead.</li>
-      <li><strong>Task 2 is a mystery roll.</strong> You might be sent to touch the roof of the world and the lowest block beneath it, to collect one of every flower, or — rarely — to <em>sleep in the Nether</em>. Completing it unlocks the <strong>Lucky Dice</strong>.</li>
+      <li><strong>Task 2 is a mystery roll</strong> from six possibilities — collect every flower (25%), catch every fish (20%), craft every food (20%), fell 400 trees (20%), sleep in the Nether (10%), or touch both the roof of the world and its lowest block (5%). Completing it unlocks the <strong>Lucky Dice</strong>.</li>
       <li><strong>Nether sleepers get one charge.</strong> If that's your task, a Nether bed will let you sleep exactly once — any time of day, no explosion. After that, beds are as deadly as ever.</li>
+      <li><strong>Fishing and food tasks come with checklists</strong> — extra journal pages listing exactly what's left, crossed off as you go. Fish only count when reeled in with a rod, and foods only when you craft them yourself.</li>
       <li><strong>Finished tasks get crossed out</strong> in the journal, with each task's rewards bulleted underneath in purple.</li>
       <li><strong>Lost the book?</strong> Type <strong>/journaltasks</strong> for a fresh copy with your current progress — once per hour.</li>
       <li>Tasks 3–6 are still sealed... they'll be revealed in a future update.</li>
@@ -729,12 +730,44 @@
       <span class="stat-chip">Journal reissue: <b>1 per hour</b></span>
       <span class="stat-chip">Task 2 reward: <b>Lucky Dice</b></span>
     </div>
+
+    <div class="recipe-block">
+      <div class="grid3">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell filled">Cooked<br>Beef</div>
+        <div class="cell filled">Bread</div>
+        <div class="cell filled"><svg class="item-icon"><use href="#ic-gold"/></svg></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+      </div>
+      <div class="yield">
+        <span class="name">Cheeseburger</span>
+        1× Cooked Beef <span class="arrow">+</span> 1× Bread <span class="arrow">+</span> 1× Gold Ingot <span class="arrow">·</span> shapeless
+      </div>
+    </div>
+
+    <div class="callout">
+      <span class="dot"></span>
+      <p>The <b>Cheeseburger</b> is the most filling food in the game — 8 nutrition and 15.2 saturation, just ahead of the golden carrot's 14.4. It's also one of the foods the crafting task asks for.</p>
+    </div>
   </section>
 
   <section class="panel" id="patchnotes">
     <div class="kicker"><span class="num">✦</span></div>
     <h2>Patch Notes</h2>
     <p class="dek">Everything that's changed, newest first. The download button at the top always serves the latest version.</p>
+
+    <div class="patch-version"><span class="ver">v0.1.8</span><span class="tagline">Task pool complete &amp; the Cheeseburger</span></div>
+    <ul class="steps-list">
+      <li>Task 2's pool is now complete, rolling at its final rates: 5% world extremes, 25% flowers, 10% Nether sleep, 20% fishing, 20% foods, 20% trees.</li>
+      <li>New: <strong>catch every variety of fish with a rod</strong> — with a journal checklist showing what's left. Only rod catches count.</li>
+      <li>New: <strong>craft every type of food</strong> — also with a checklist. The food must be crafted, not bought or looted.</li>
+      <li>New: <strong>cut down 400 trees</strong>, with a running counter. A tree counts once when its base log falls, so height doesn't matter.</li>
+      <li>New item: the <strong>Cheeseburger</strong> — 1 cooked steak + 1 bread + 1 gold ingot. At 8 nutrition and 15.2 saturation it's the most filling food in the game, just above the golden carrot.</li>
+    </ul>
 
     <div class="patch-version"><span class="ver">v0.1.7</span><span class="tagline">The Task Journal</span></div>
     <ul class="steps-list">
