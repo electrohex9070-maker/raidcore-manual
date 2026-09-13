@@ -101,7 +101,10 @@
     border-radius: 3px;
     border: 1px solid var(--border);
   }
-  .download-btn {
+  .play-btn {
+    font: inherit;
+    border: 0;
+    cursor: pointer;
     font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
     font-size: 0.85rem;
     font-weight: 600;
@@ -113,7 +116,8 @@
     letter-spacing: 0.02em;
     white-space: nowrap;
   }
-  .download-btn:hover { background: var(--gold-bright); }
+  .play-btn:hover, .play-btn:focus-visible { background: var(--gold-bright); }
+  .play-btn.copied { background: var(--good); color: #fff; }
 
   header.cover {
     background:
@@ -200,6 +204,16 @@
     margin: 0;
     text-wrap: balance;
   }
+  section.panel h3 {
+    font-family: "Bahnschrift", "Arial Narrow", system-ui, sans-serif;
+    font-weight: 700;
+    font-stretch: condensed;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 1rem;
+    color: var(--gold);
+    margin: 1.5rem 0 0.5rem;
+  }
   section.panel .dek {
     color: var(--text-dim);
     margin: 0.3rem 0 1.2rem;
@@ -227,6 +241,17 @@
     font-weight: 700;
   }
   section.panel ul.steps-list li strong { color: var(--text); }
+  section.panel ul.steps-list li code,
+  .interaction-table code {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 0.86em;
+    background: var(--slot);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 0.05em 0.35em;
+    color: var(--text);
+    white-space: nowrap;
+  }
 
   .callout {
     display: flex;
@@ -309,6 +334,7 @@
   }
   .stat-chip b { color: var(--gold-bright); font-weight: 600; }
 
+  .table-wrap { overflow-x: auto; }
   .interaction-table {
     width: 100%;
     border-collapse: collapse;
@@ -331,6 +357,7 @@
     border-bottom: 1px solid var(--border);
     vertical-align: top;
     color: var(--text-dim);
+    font-variant-numeric: tabular-nums;
   }
   .interaction-table tr:last-child td { border-bottom: none; }
   .interaction-table td.action { color: var(--text); font-weight: 600; white-space: nowrap; }
@@ -338,6 +365,12 @@
   .allow-deny { font-weight: 700; font-family: ui-monospace, monospace; font-size: 0.8rem; }
   .allow { color: var(--good); }
   .deny { color: var(--ember); }
+
+  .r-rare { color: #5b8cff; font-weight: 600; }
+  .r-legendary { color: #c77dff; font-weight: 600; }
+  .r-exotic { color: #ff5a5a; font-weight: 600; }
+  .r-lethality { font-weight: 600; background: linear-gradient(90deg, #55ff7a, #4fa6ff, #b44fff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .r-treasure { color: #e8b53d; font-weight: 600; }
 
   footer {
     max-width: 760px;
@@ -381,8 +414,9 @@
     <div class="server-ip">
       <span class="label">Server IP</span>
       <code>mc.alexharman1.com</code>
+      <span class="label">vanilla 1.21.11 · nothing to install · Java Edition</span>
     </div>
-    <a class="download-btn" href="https://github.com/electrohex9070-maker/raidcore-manual/releases/download/v0.1.11/raidcore-0.1.11.jar">Download Mod &middot; v0.1.11</a>
+    <button class="play-btn" id="playNow" type="button" title="Copies mc.alexharman1.com - paste it into Add Server">Play now</button>
   </div>
 </div>
 
@@ -426,9 +460,9 @@
 
 <header class="cover">
   <div class="cover-inner">
-    <span class="label">Fabric mod · player's manual</span>
+    <span class="label">XA SMP · player's manual</span>
     <h1 class="title">Raid Core</h1>
-    <p class="tagline">Place a core to claim and protect your base, then build an EMP to break into someone else's. Eight mechanics, in the order you'll actually meet them.</p>
+    <p class="tagline">Claim a base, raid the others, and collect the cards of a season that ends with one player clearing the island. Runs entirely on the server, so you join with plain vanilla Minecraft.</p>
   </div>
 </header>
 
@@ -443,6 +477,11 @@
   <a href="#worldrules"><span>08</span>World Rules</a>
   <a href="#tasks"><span>09</span>Tasks</a>
   <a href="#cards"><span>10</span>Cards</a>
+  <a href="#deposits"><span>11</span>Deposits &amp; the Tree</a>
+  <a href="#season"><span>12</span>The Season</a>
+  <a href="#teams"><span>13</span>Teams</a>
+  <a href="#economy"><span>14</span>Coins &amp; the Shop</a>
+  <a href="#commands"><span>15</span>Commands</a>
   <a class="nav-patch" href="#patchnotes">Patch Notes</a>
 </nav>
 
@@ -476,12 +515,13 @@
       <li><strong>Feed it iron.</strong> Right-click to open its 9-slot inventory and drop in iron ingots — any slot works.</li>
       <li><strong>Watch it charge.</strong> The front panel fills with a glowing bar as it counts toward its next burn. A light on top blinks green once it's active.</li>
       <li><strong>Keep it fed.</strong> If it runs dry, the charge bar empties and protection pauses until you refuel it.</li>
+      <li><strong>Not near spawn.</strong> Cores must be at least 100 blocks from world spawn, so the spawn area stays open ground.</li>
     </ul>
 
     <div class="stat-row">
       <span class="stat-chip">Burns <b>16 ingots</b> every <b>72,000 ticks</b> (~1 hour)</span>
-      <span class="stat-chip">Protects a <b>3×3 chunk</b> area centered on the Core</span>
-      <span class="stat-chip">Must be placed within <b>10 blocks</b> of the surface</span>
+      <span class="stat-chip">Protects a <b>3×3 chunk</b> area, <b>20 blocks</b> above and below the Core</span>
+      <span class="stat-chip">Within <b>10 blocks</b> of the surface, <b>100+</b> from spawn</span>
     </div>
 
     <div class="callout">
@@ -492,13 +532,13 @@
 
   <section class="panel" id="allies">
     <div class="kicker"><span class="num">02</span></div>
-    <h2>Add allies from the Core's menu</h2>
+    <h2>Add allies with a command</h2>
     <p class="dek">Owners can share access with friends — no one else gets a say.</p>
     <ul class="steps-list">
-      <li>Right-click the Core to open it. Online players appear in a list on the right.</li>
-      <li>Click a name to make them an ally — it turns <strong style="color:var(--good)">green</strong> once it's confirmed.</li>
-      <li>Click a green name again to remove them.</li>
-      <li>Only the owner sees this working — allies can use the base, but can't manage the list themselves.</li>
+      <li>Stand within 8 blocks of a Core you own and type <code>/raidcore ally &lt;player&gt;</code> to make someone an ally. The same command again removes them.</li>
+      <li><code>/raidcore allies</code> lists who is allied with the Core you're standing by.</li>
+      <li>Allies can build, open and fight inside the claim, but only the owner manages the list.</li>
+      <li>Allies also pass the teleport guard: <code>/home</code>, <code>/tpa</code> and the rest can bring an ally into the base, and nobody else.</li>
     </ul>
   </section>
 
@@ -507,6 +547,7 @@
     <h2>What an active Core actually protects</h2>
     <p class="dek">While fueled, the claim locks down blocks and non-hostile mobs for everyone but the owner and allies.</p>
 
+    <div class="table-wrap">
     <table class="interaction-table">
       <thead>
         <tr><th>Inside the zone</th><th>Owner / ally</th><th>Anyone else</th></tr>
@@ -516,12 +557,14 @@
         <tr><td class="action">Open doors, levers, containers</td><td class="allow-deny allow">Allowed</td><td class="allow-deny deny">Blocked</td></tr>
         <tr><td class="action">Attack tamed animals &amp; villagers</td><td class="allow-deny allow">Allowed</td><td class="allow-deny deny">Blocked</td></tr>
         <tr><td class="action">Break a chest</td><td class="allow-deny allow">Allowed</td><td class="allow-deny deny">Blocked — even with an EMP</td></tr>
+        <tr><td class="action">Teleport in with a command</td><td class="allow-deny allow">Allowed</td><td class="allow-deny deny">Blocked</td></tr>
       </tbody>
     </table>
+    </div>
 
     <div class="callout">
       <span class="dot"></span>
-      <p>Get close to the edge and you'll see a faint line of particles tracing the boundary — that's the only visible sign a claim is there.</p>
+      <p>Get close to the edge and you'll see a faint line of particles tracing the boundary — that's the only visible sign a claim is there. The claim is a band 20 blocks above and below the Core, so digging far beneath a base is outside it.</p>
     </div>
   </section>
 
@@ -585,6 +628,7 @@
       </div>
     </div>
 
+    <div class="table-wrap">
     <table class="interaction-table">
       <thead><tr><th>Right-click the stand while holding&hellip;</th><th>What happens</th></tr></thead>
       <tbody>
@@ -595,6 +639,7 @@
         <tr><td class="action">An Lhack</td><td>Consumes it, adds 1 lhack charge to the EMP — separate from picklock charges.</td></tr>
       </tbody>
     </table>
+    </div>
 
     <div class="stat-row">
       <span class="stat-chip">A full recharge (0→100) takes <b>1 hour</b> docked</span>
@@ -703,35 +748,42 @@
 
   <section class="panel" id="worldrules">
     <div class="kicker"><span class="num">08</span></div>
-    <h2>A couple of places are off-limits to everyone</h2>
-    <p class="dek">Server-wide rules that apply no matter who owns what.</p>
+    <h2>Server-wide rules</h2>
+    <p class="dek">These apply to everyone, no matter who owns what.</p>
     <ul class="steps-list">
+      <li><strong>The world is 10,000 blocks in every direction</strong> from 0,0 — Overworld, Nether and End alike. A warning tints your screen 100 blocks before the border.</li>
+      <li><strong>The End is closed for now.</strong> End portals will not take you there and no teleport can land you there until staff open it. <code>/end</code> tells you the current state.</li>
       <li><strong>The Nether roof.</strong> Above the Nether's flat bedrock ceiling is out of bounds — reach it and you're teleported straight back to wherever you last stood, instantly.</li>
-      <li><strong>Deep or sky bases.</strong> A Core more than 10 blocks above or below the surface won't place at all, in any dimension — see the Core section above.</li>
+      <li><strong>Deep or sky bases.</strong> A Core more than 10 blocks above or below the surface won't place at all, in any dimension.</li>
+      <li><strong>Teleports take ten seconds.</strong> <code>/home</code>, <code>/spawn</code>, <code>/back</code>, <code>/warp</code>, <code>/rtp</code> and accepted <code>/tpa</code> requests count down in blue above your hotbar before they fire. Moving or taking damage cancels the trip.</li>
+      <li><strong>No teleporting into bases.</strong> <code>/home</code>, <code>/back</code>, <code>/tpa</code>, <code>/warp</code>, <code>/spawn</code> and <code>/rtp</code> refuse to land you inside a claim you can't build in. Setting a home inside someone's base while raiding buys you nothing.</li>
+      <li><strong>Combat logging counts as a death, and leaves a gravestone.</strong> Log out within 30 seconds of player combat and you die where you stood. Everything you carried, armour and offhand included, goes into a gravestone block that anyone can open, and the whole server is told where it is. It vanishes once emptied. Teleport commands are also locked for those 30 seconds, and a bold red countdown above your hotbar shows how long you are still in PvP, turning green when you are out.</li>
+      <li><strong>Veinminer.</strong> A new enchantment for pickaxes and axes, found at the enchanting table, in loot and from librarians. Break one ore and up to four more of the same vein come with it; chop one log and the whole tree falls. Fortune and Silk Touch still apply, every block costs durability, and it never reaches into a base you couldn't mine by hand.</li>
+      <li><strong>Lag machines get throttled.</strong> Redstone that ticks more than 400 components a second in one chunk freezes for 30 seconds, dropped items merge and cap at 350 a chunk, boats and minecarts cap at 25, and large groups of the same mob stack into one with a name like <em>Zombie x8</em> that splits back out as it takes hits.</li>
     </ul>
   </section>
 
   <section class="panel" id="tasks">
     <div class="kicker"><span class="num">09</span></div>
     <h2>Your Task Journal</h2>
-    <p class="dek">Six tasks, assigned the moment you first join — locked in, yours alone, and recorded in a book.</p>
+    <p class="dek">Six tasks, assigned the moment you first join — locked in, yours alone, and recorded in a book. They are the spine of the season: the last one ends it.</p>
 
     <ul class="steps-list">
       <li><strong>Task 1: Kill 500 of your mob.</strong> Everyone gets a different one, drawn from twelve commonly-found mobs — cow, pig, sheep, chicken, donkey, zombie, skeleton, creeper, spider, pillager or drowned. Rolled an Enderman? Your goal is 250 instead.</li>
-      <li><strong>Task 2 is a mystery roll</strong> from six possibilities — collect every flower (25%), catch every fish (20%), craft every food (20%), fell 400 trees (20%), sleep in the Nether (10%), or touch both the roof of the world and its lowest block (5%). Completing it unlocks the <strong>Lucky Dice</strong>.</li>
-      <li><strong>Nether sleepers get one charge.</strong> If that's your task, a Nether bed will let you sleep exactly once — any time of day, no explosion. After that, beds are as deadly as ever.</li>
+      <li><strong>Task 2 is a mystery roll</strong> from six possibilities — collect every flower (25%), catch every fish (20%), craft every food (20%), fell 400 trees (20%), sleep in the Nether (10%), or touch both the roof of the world and its lowest block (5%). Completing it hands you the <strong>Lucky Dice</strong>, which you'll need for the very last task.</li>
+      <li><strong>Task 3:</strong> wear a full set of netherite armour — helmet, chestplate, leggings and boots at once. Trims and enchantments don't matter.</li>
+      <li><strong>Task 4:</strong> open your card binder with <code>/book</code>. Both the command and this page stay sealed until tasks 1, 2 and 3 are done.</li>
+      <li><strong>Task 5:</strong> own one card of every rarity — a Rare, a Legendary and an Exotic. Treasure and Lethality cards aren't required. Reward: one random Exotic card. Revealed alongside task 4.</li>
+      <li><strong>Task 6: Clear the Island.</strong> Revealed once task 5 is done. Every card #0–#50 in your binder, the Sovereign Core in your possession, then roll the Lucky Dice standing at your own fuelled Core. <span class="r-treasure">20%</span> clears the island and lets you <strong>bind three cards</strong> — they can never be stolen or destroyed, and a cast copy returns to your binder. <span class="r-exotic">80%</span> burns one random card from your binder, the treasure included. One roll per hour; fill the hole and roll again.</li>
       <li><strong>Fishing and food tasks come with checklists</strong> — extra journal pages listing exactly what's left, crossed off as you go. Fish only count when reeled in with a rod, and foods only when you craft them yourself.</li>
-      <li><strong>Finished tasks get crossed out</strong> in the journal, with each task's rewards bulleted underneath in purple.</li>
-      <li><strong>Lost the book?</strong> Type <strong>/journaltasks</strong> for a fresh copy with your current progress — once per hour.</li>
-      <li><strong>Task 3 is the same for everyone:</strong> wear a full set of netherite armour — helmet, chestplate, leggings and boots at once. Trims and enchantments don't matter.</li>
-      <li><strong>Task 4 is sealed.</strong> Its page in the journal is scrambled into unreadable glyphs until tasks 1, 2 and 3 are all finished — then it resolves, and sends you to the <a href="#cards" style="color:var(--gold)">card binder</a>.</li>
-      <li>Tasks 5–6 are still sealed... they'll be revealed in a future update.</li>
+      <li><strong>The book keeps itself current.</strong> Kill counts, checklists and crossed-out tasks update inside the journal on their own within a couple of seconds.</li>
+      <li><strong>Lost the book?</strong> <code>/journaltasks</code> reissues it once per hour. Lost the dice? <code>/dice</code> reissues that once per hour too.</li>
     </ul>
 
     <div class="stat-row">
       <span class="stat-chip"><b>6</b> tasks per player, locked at first join</span>
-      <span class="stat-chip">Journal reissue: <b>1 per hour</b></span>
-      <span class="stat-chip">Task 2 reward: <b>Lucky Dice</b></span>
+      <span class="stat-chip">Task 6 odds: <b>20% clear</b> / <b>80% burn</b></span>
+      <span class="stat-chip">Clear reward: <b>3 bound cards</b></span>
     </div>
 
     <div class="recipe-block">
@@ -754,48 +806,358 @@
 
     <div class="callout">
       <span class="dot"></span>
-      <p>The <b>Cheeseburger</b> is the most filling food in the game — 8 nutrition and 15.2 saturation, just ahead of the golden carrot's 14.4. It's also one of the foods the crafting task asks for.</p>
+      <p>The <b>Cheeseburger</b> is the most filling food in the game — 8 nutrition and 15.2 saturation, just ahead of the golden carrot's 14.4. It's one of the foods the crafting task asks for, and it wears its own texture if you accept the server's resource pack.</p>
     </div>
   </section>
 
   <section class="panel" id="cards">
     <div class="kicker"><span class="num">10</span></div>
-    <h2>The Card Binder</h2>
-    <p class="dek">Fifty-two slots, one collection, and a treasure card at the end of it.</p>
+    <h2>Cards and the Binder</h2>
+    <p class="dek">Fifty-three cards in five tiers, collected into a binder that only you can see — and summoned back out when you want to play one.</p>
 
+    <h3>How cards arrive</h3>
     <ul class="steps-list">
-      <li><strong>Type /book</strong> to summon your binder. It holds cards <strong>#0 through #50</strong>, plus a single treasure card in the last slot.</li>
-      <li><strong>Collected cards</strong> show their name in their rarity's colour. Everything still missing sits as a grey <strong>???</strong> slot, so you always know what's left.</li>
-      <li>The binder is <strong>look-only</strong> — cards can't be pulled out, swapped, or dropped.</li>
-      <li>Opening it for the first time completes <strong>Task 4</strong>.</li>
+      <li><strong>Nothing until the binder opens.</strong> Cards, deposits and the Card Tree are all sealed until tasks 1, 2 and 3 are done. A blank card that lands in a sealed player's hands stays blank, and can be handed to someone whose binder is open.</li>
+      <li><strong>Mobs you kill</strong> have a small chance to drop a <strong>blank card</strong> showing only its rarity. The moment it enters your inventory it resolves into a specific card, tells you which, and files itself into your binder.</li>
+      <li><strong>Card Deposits</strong> on the surface pay out cards at the same odds, and fragments the rest of the time — see the next section.</li>
+      <li><strong>Crafting</strong> in the Card Tree turns fragments into the exact card you want, once you've unlocked its branch.</li>
+      <li><strong>Trading</strong> needs the <strong>Trade card (#18)</strong>: right-click it near another player, pick what you give and what you want back, and both of you confirm. The Trade card is spent.</li>
+      <li>You can hold several copies of the same card, and the rarity sets the cap. Duplicates are trade stock, not duds.</li>
     </ul>
 
+    <div class="table-wrap">
     <table class="interaction-table">
-      <thead><tr><th>Rarity</th><th>Cards</th></tr></thead>
+      <thead><tr><th>Rarity</th><th>Cards</th><th>Mob drop</th><th>Copies per player</th></tr></thead>
       <tbody>
-        <tr><td class="action" style="color:#5b8cff">Rare</td><td>30 cards — the everyday finds</td></tr>
-        <tr><td class="action" style="color:#c77dff">Legendary</td><td>15 cards — the hard-won ones</td></tr>
-        <tr><td class="action" style="color:#ff5a5a">Exotic</td><td>6 cards — including the mod's own raiding gear</td></tr>
-        <tr><td class="action" style="color:#e8b53d">Treasure</td><td>1 card — the Sovereign Core</td></tr>
+        <tr><td class="action"><span class="r-rare">Rare</span></td><td>30 cards — the everyday finds, #1–#30</td><td>5%</td><td>10</td></tr>
+        <tr><td class="action"><span class="r-legendary">Legendary</span></td><td>15 cards — the hard-won ones, #31–#45</td><td>1%</td><td>5</td></tr>
+        <tr><td class="action"><span class="r-exotic">Exotic</span></td><td>6 cards — #0 and #46–#50, the raiding gear</td><td>0.2%</td><td>3</td></tr>
+        <tr><td class="action"><span class="r-lethality">Lethality</span></td><td>#52 Reverse Totem of Dying — only two exist in the world</td><td>0.05%</td><td>1</td></tr>
+        <tr><td class="action"><span class="r-treasure">Treasure</span></td><td>#51 The Sovereign Core — one in the world, ever</td><td>0.05%</td><td>1</td></tr>
       </tbody>
     </table>
+    </div>
+
+    <h3>The binder</h3>
+    <ul class="steps-list">
+      <li><code>/book</code> opens it: a grid of all 53 cards, each showing how many copies you hold and how many are out.</li>
+      <li><strong>Click a card to summon</strong> one copy into your inventory as a real item. Now it can be cast, carried, dropped, looted off your corpse — or destroyed.</li>
+      <li><strong>Hold a card and click its slot to file it</strong> back, once it has been out for five minutes. A card you took off someone else files into <em>your</em> binder, and they lose the copy.</li>
+      <li><strong>Right-click a summoned card to cast it.</strong> Every card has an effect — a burst of ore, a blink, a shield on your Core, a decoy, a tracker. The copy is spent.</li>
+      <li>A summoned card that burns, explodes or despawns is gone, and its slot in the world opens up again.</li>
+    </ul>
 
     <div class="callout">
       <span class="dot"></span>
-      <p>Cards don't drop from anything yet — how you find them is still being designed. For now, operators can hand them out with <b>/card grant &lt;0-51&gt; [player]</b>.</p>
+      <p>The <b>Sovereign Core</b> exists once. Whoever holds it pays no fuel on their Cores — and can only lose it when the card is destroyed, cast, or filed by someone who took it. The <b>Reverse Totem of Dying</b> spawns a totem that, on your death, kills your killer and leaves you standing.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="deposits">
+    <div class="kicker"><span class="num">11</span></div>
+    <h2>Card Deposits, fragments and the Card Tree</h2>
+    <p class="dek">A farmable surface block, a crafting currency, and a tree of unlocks that lets you build the rarest cards by hand.</p>
+
+    <h3>Deposits</h3>
+    <ul class="steps-list">
+      <li><strong>Deposits generate on the surface</strong> across the whole world, roughly one small patch per chunk. With the server resource pack they are blocks of riveted, rusted iron with gold flecks that glimmer; without it they show as budding amethyst.</li>
+      <li><strong>Mine one with a pickaxe</strong> and it drops 1 to 3 things. Each is rolled on the same table as a mob kill: a card at mob odds, otherwise a <strong>card fragment</strong>, so a deposit is never empty.</li>
+      <li><strong>Only an open binder can mine them.</strong> Until tasks 1 to 3 are done the block simply will not break for you.</li>
+      <li><strong>A mined deposit goes dull and regrows</strong> in about half an hour while the chunk is loaded. Breaking the grey block destroys it for good.</li>
+      <li>Deposits inside a claim belong to the claim — nobody else can mine them. Claim your farm.</li>
+    </ul>
+
+    <h3>Fragments</h3>
+    <ul class="steps-list">
+      <li>Fragments come in the same five tiers as cards and <strong>only craft their own tier</strong>: rare fragments make rare cards, never legendaries.</li>
+      <li><strong>Higher tiers are as rare in fragments as in cards.</strong> A legendary fragment is a 1-in-100 drop, an exotic fragment 1-in-500, and nearly everything else that falls out is rare. Crafting an exotic by hand is a long road on purpose.</li>
+      <li>They are ordinary items — chest them, sell them in the shop, lose them in a raid.</li>
+    </ul>
+
+    <h3>The Card Tree</h3>
+    <ul class="steps-list">
+      <li><code>/cardtree</code> opens a map of eleven nodes. Each node teaches a set of cards, costs fragments of its own tier to unlock, and needs the node before it.</li>
+      <li>The tree runs <span class="r-rare">Rare</span> → <span class="r-legendary">Legendary</span> → <span class="r-exotic">Exotic</span> → <span class="r-lethality">Lethality</span> → <span class="r-treasure">Treasure</span>, so the rarest cards sit at the far end of the longest path.</li>
+      <li>Click an unlocked node to open its crafting page, then click a card to craft one copy out of fragments. Crafted cards go straight into your binder and obey the same copy caps and world limits as drops.</li>
+      <li>A tier you can't drop yet this season can't be unlocked or crafted yet either.</li>
+    </ul>
+
+    <div class="table-wrap">
+    <table class="interaction-table">
+      <thead><tr><th>Tier</th><th>Unlock a node</th><th>Craft one card</th></tr></thead>
+      <tbody>
+        <tr><td class="action"><span class="r-rare">Rare</span></td><td>10 fragments for the root, 20 for each branch</td><td>12 fragments</td></tr>
+        <tr><td class="action"><span class="r-legendary">Legendary</span></td><td>15 fragments</td><td>10 fragments</td></tr>
+        <tr><td class="action"><span class="r-exotic">Exotic</span></td><td>10 fragments</td><td>8 fragments</td></tr>
+        <tr><td class="action"><span class="r-lethality">Lethality</span></td><td>5 fragments</td><td>6 fragments</td></tr>
+        <tr><td class="action"><span class="r-treasure">Treasure</span></td><td>5 fragments</td><td>6 fragments</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="panel" id="season">
+    <div class="kicker"><span class="num">12</span></div>
+    <h2>The season runs in three phases</h2>
+    <p class="dek">Two weeks each. Every phase changes how cards enter the world, and the last one is the endgame.</p>
+
+    <div class="table-wrap">
+    <table class="interaction-table">
+      <thead><tr><th>Phase</th><th>What drops</th><th>Odds</th></tr></thead>
+      <tbody>
+        <tr><td class="action">Pre-season</td><td>Rare, Legendary, Exotic, Treasure</td><td>×1.0</td></tr>
+        <tr><td class="action">1 · Foundation</td><td>Rare and Legendary only</td><td>×1.0</td></tr>
+        <tr><td class="action">2 · Escalation</td><td>Exotic and Lethality unlock</td><td>×1.25</td></tr>
+        <tr><td class="action">3 · Endgame</td><td>Everything, the Treasure included</td><td>×1.5</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <ul class="steps-list">
+      <li><code>/season</code> shows the phase, the day, the time left and what is dropping. The server list shows the phase too.</li>
+      <li>Card Deposits, mob drops and the Card Tree all follow the phase table.</li>
+      <li>The endgame is where the Sovereign Core and the island clear become possible — the season ends when someone clears it.</li>
+    </ul>
+  </section>
+
+  <section class="panel" id="teams">
+    <div class="kicker"><span class="num">13</span></div>
+    <h2>Teams</h2>
+    <p class="dek">Invite-only teams of up to five, coloured in the player list so everyone can see who is with whom.</p>
+    <ul class="steps-list">
+      <li><code>/team create &lt;name&gt;</code> starts one. Any member can <code>/team invite &lt;player&gt;</code>; the invite arrives with clickable Accept and Deny buttons and expires after two minutes.</li>
+      <li>Members show in the team's colour in the tab list, above their heads and in chat, with a <strong>[Name]</strong> tag in front. <code>/team info &lt;player&gt;</code> tells you anyone's team; <code>/team list</code> shows them all.</li>
+      <li><code>/tc &lt;message&gt;</code> is team chat. <code>/team leave</code> leaves; a leaving leader hands the team to its longest-serving member. Leaders can <code>/team kick</code>, <code>/team color</code> and <code>/team disband</code>.</li>
+      <li>Teams are social — they don't ally Cores by themselves. Ally your teammates on your Core too.</li>
+    </ul>
+  </section>
+
+  <section class="panel" id="economy">
+    <div class="kicker"><span class="num">14</span></div>
+    <h2>Coins, daily jobs and the shop</h2>
+    <p class="dek">Coins have no item — they live in a ledger, move by command, and can't be duped, burned or looted from a chest.</p>
+
+    <h3>Earning: /daily</h3>
+    <ul class="steps-list">
+      <li>Three jobs a day, drawn for you from a pool of a hundred: break blocks, kill mobs, craft, hand things in, or fish. New jobs at midnight.</li>
+      <li>Most jobs count on their own as you play. Hand-in jobs complete when you click them holding the goods. Each pays 25 to 150 coins on the spot.</li>
+    </ul>
+
+    <h3>Earning: Gilbert</h3>
+    <ul class="steps-list">
+      <li><code>/shop gilbert</code> shows five orders a day, each paying well above what the goods are worth — from a few hundred coins for food up to thousands for the rarest items.</li>
+      <li>Click an order holding the goods to sell. Once filled, it greys out with the seller's name until the next Minecraft dawn brings five new orders. First to deliver gets the coins.</li>
+    </ul>
+
+    <h3>Spending: the market</h3>
+    <ul class="steps-list">
+      <li><code>/shop</code> is every listing on the server. Hold a stack and type <code>/shop sell &lt;price&gt;</code> to list it — the items go into escrow and come back only if you take the listing down with <code>/shop mine</code>.</li>
+      <li>Up to five listings each, any price. Buying moves the coins to the seller even if they're offline, and the items to you. Cards can't be listed — that's what the Trade card is for.</li>
+      <li><code>/bal</code> shows your coins, <code>/baltop</code> the ten richest players and your own rank, <code>/pay &lt;player&gt; &lt;amount&gt;</code> sends some, and <code>/trade &lt;player&gt;</code> opens a face-to-face trade of items and coins where both sides press Ready.</li>
+    </ul>
+
+    <h3>Spending: spawners</h3>
+    <ul class="steps-list">
+      <li><code>/shop spawners</code> sells mob spawners for serious money — 4,000 coins for a rabbit up to 60,000 for a wither skeleton. Place one and it works like any spawner. It can't be picked back up, and a raider who mines it destroys it.</li>
+      <li>The <strong>Iron Spawner</strong> (8,000) spins an iron ingot instead of a mob and makes <strong>5 iron ingots every 10 seconds</strong> on top of itself while you're within 16 blocks. Set a hopper on top and it collects them all.</li>
+    </ul>
+
+    <div class="stat-row">
+      <span class="stat-chip">Daily jobs: <b>3 a day</b>, 25–150 coins each</span>
+      <span class="stat-chip">Gilbert: <b>5 orders</b> per Minecraft day</span>
+      <span class="stat-chip">Market: <b>5 listings</b> each</span>
+    </div>
+  </section>
+
+  <section class="panel" id="commands">
+    <div class="kicker"><span class="num">15</span></div>
+    <h2>Commands</h2>
+    <p class="dek">Type <code>/commands</code> in game for this list filtered to what you can actually use.</p>
+
+    <div class="table-wrap">
+    <table class="interaction-table">
+      <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td class="action"><code>/raidcore ally &lt;player&gt;</code></td><td>Ally someone with the Core you're standing by. <code>/raidcore allies</code> lists them.</td></tr>
+        <tr><td class="action"><code>/journaltasks</code></td><td>Reissue your Task Journal (once an hour).</td></tr>
+        <tr><td class="action"><code>/book</code></td><td>Your card binder, once tasks 1–3 are done.</td></tr>
+        <tr><td class="action"><code>/cardtree</code></td><td>The card crafting tree.</td></tr>
+        <tr><td class="action"><code>/dice</code></td><td>Reissue a lost Lucky Dice; <code>/dice bind</code> resumes choosing bound cards.</td></tr>
+        <tr><td class="action"><code>/season</code></td><td>Which phase the season is in.</td></tr>
+        <tr><td class="action"><code>/daily</code></td><td>Your three paid jobs for today.</td></tr>
+        <tr><td class="action"><code>/shop</code></td><td>The market. Also <code>/shop sell &lt;price&gt;</code>, <code>/shop mine</code>, <code>/shop gilbert</code>, <code>/shop spawners</code>.</td></tr>
+        <tr><td class="action"><code>/bal</code> · <code>/baltop</code> · <code>/pay</code> · <code>/trade</code></td><td>Coins, the richest players, sending coins, and face-to-face trades.</td></tr>
+        <tr><td class="action"><code>/team</code> · <code>/tc</code></td><td>Teams and team chat. <code>/team help</code> for the subcommands.</td></tr>
+        <tr><td class="action"><code>/home &lt;name&gt;</code> · <code>/sethome</code> · <code>/delhome</code> · <code>/homes</code></td><td>Two homes each. Cannot land inside a base you don&#39;t belong to.</td></tr>
+        <tr><td class="action"><code>/tpa</code> · <code>/tpahere</code> · <code>/tpaccept</code> · <code>/tpdeny</code></td><td>Teleport requests.</td></tr>
+        <tr><td class="action"><code>/spawn</code> · <code>/back</code> · <code>/rtp</code> · <code>/warp</code></td><td>Spawn, where you teleported from, a random spot in the wild, public warps.</td></tr>
+        <tr><td class="action"><code>/afk</code> · <code>/nickname set</code> · <code>/msg</code></td><td>The everyday ones.</td></tr>
+        <tr><td class="action"><code>/rules</code> · <code>/discord</code> · <code>/website</code></td><td>The rules and the links.</td></tr>
+        <tr><td class="action"><code>/playtime</code> · <code>/seen &lt;player&gt;</code></td><td>Time played, last online.</td></tr>
+      </tbody>
+    </table>
     </div>
   </section>
 
   <section class="panel" id="patchnotes">
     <div class="kicker"><span class="num">✦</span></div>
     <h2>Patch Notes</h2>
-    <p class="dek">Everything that's changed, newest first. The download button at the top always serves the latest version.</p>
+    <p class="dek">Everything that's changed, newest first. Everything runs on the server, so there is never anything to install.</p>
+
+    <div class="patch-version"><span class="ver">v0.1.49</span><span class="tagline">Spawner prices on a dial</span></div>
+    <ul class="steps-list">
+      <li>Staff can now set, inflate and reset spawner shop prices, one at a time or all at once. The shop always shows the current price.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.48</span><span class="tagline">/baltop and the Creator role</span></div>
+    <ul class="steps-list">
+      <li>New: <code>/baltop</code> shows the ten richest players and where you stand.</li>
+      <li>New: the Creator role. Holders show in the player list in bold, fading from blue to cyan.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.47</span><span class="tagline">Stand still to teleport</span></div>
+    <ul class="steps-list">
+      <li>Moving during the ten-second teleport wait now cancels it, with a red notice above the hotbar. Damage already did.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.46</span><span class="tagline">PvP countdown</span></div>
+    <ul class="steps-list">
+      <li>While you are tagged in PvP a bold red countdown sits above the hotbar; the moment the tag ends it turns to a green "Out of PvP".</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.45</span><span class="tagline">Gravestones for combat loggers</span></div>
+    <ul class="steps-list">
+      <li>A player who logs out in combat now leaves a gravestone holding their entire inventory, armour and offhand. Anyone can open it, even inside a claim; it disappears when emptied, and its location is announced to everyone.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.44</span><span class="tagline">Ten-second teleports</span></div>
+    <ul class="steps-list">
+      <li>Every teleport command now waits ten seconds, with a blue countdown above the hotbar. Damage cancels it.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.43</span><span class="tagline">A living journal</span></div>
+    <ul class="steps-list">
+      <li>Fixed: the Task Journal only showed the progress it had when it was handed out. It now rewrites itself in your inventory as you play, so kill counts and checklists move without <code>/journaltasks</code>.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.42</span><span class="tagline">The End, on a switch</span></div>
+    <ul class="steps-list">
+      <li>Staff can close and open the End. While closed, end portals go nowhere and no teleport lands there; leaving the End always works. <code>/end</code> shows the state.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.41</span><span class="tagline">Rusted iron deposits</span></div>
+    <ul class="steps-list">
+      <li>Card Deposits have their own look: riveted, rusted iron with glimmering gold flecks, dull and grey once mined. Accept the server resource pack to see it; without it they stay budding amethyst and tuff.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.39 – v0.1.40</span><span class="tagline">Veinminer and the binder gate</span></div>
+    <ul class="steps-list">
+      <li>New enchantment: <strong>Veinminer</strong> for pickaxes and axes. Five ore blocks per swing, a whole tree per chop. Enchanting table, loot and librarian trades.</li>
+      <li>Cards are sealed until tasks 1 to 3 are done: no mob drops, no mining Card Deposits, no Card Tree, and blank cards stay blank in sealed hands.</li>
+      <li>Fragments now drop on the card table itself, so legendary and exotic fragments are as rare as the cards they build. Most of what falls out of a deposit is a rare fragment.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.38</span><span class="tagline">Mending Heart, two homes, a fresh world</span></div>
+    <ul class="steps-list">
+      <li>New card: <strong>#34 Mending Heart</strong> (Legendary) replaces Prismarine Shard. Cast it and your health and hunger are back to full at once.</li>
+      <li>Everyone gets <strong>two homes</strong> now: <code>/sethome &lt;name&gt;</code> twice, <code>/home &lt;name&gt;</code> to go.</li>
+      <li>The world was reset for the season. Spawn sits on open grass near the centre of the border.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.37</span><span class="tagline">The Iron Spawner</span></div>
+    <ul class="steps-list">
+      <li>New in the spawner shop: the <strong>Iron Spawner</strong>, 8,000 coins. A spawner that spins an iron ingot inside and produces 5 ingots every 10 seconds on top of itself while a player is within 16 blocks. A hopper on top collects every one.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.36</span><span class="tagline">The spawner shop</span></div>
+    <ul class="steps-list">
+      <li>New: <code>/shop spawners</code> — 26 mob spawners from 4,000 to 60,000 coins. Bought spawners place as real spawners, can't be picked back up, and are destroyed if a raider mines them.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.35</span><span class="tagline">Daily jobs, the market and Gilbert</span></div>
+    <ul class="steps-list">
+      <li>New: <code>/daily</code> — three paid jobs a day from a pool of a hundred, drawn per player. This is where coins come from.</li>
+      <li>New: <code>/shop</code> — a market where anyone can list up to five items at their own price. Items sit in escrow; coins reach the seller even offline.</li>
+      <li>New: <strong>Gilbert</strong>, the server's buyer — five orders a day at generous prices, each filled once, reset at dawn.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.34</span><span class="tagline">Task 6: Clear the Island</span></div>
+    <ul class="steps-list">
+      <li>Task 6 is live. With a full binder and the Sovereign Core, roll the Lucky Dice at your own fuelled Core: 20% clears the island, 80% burns a random card.</li>
+      <li>Clearing lets you <strong>bind three cards</strong>: never stolen, never destroyed, and a cast copy returns to your binder after five minutes.</li>
+      <li>The Lucky Dice finally does something. <code>/dice</code> reissues a lost one.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.33</span><span class="tagline">Teams, world border and the everyday commands</span></div>
+    <ul class="steps-list">
+      <li>New: <code>/team</code> — invite-only teams of five, coloured in the player list, with team chat.</li>
+      <li>New: <code>/commands</code>, <code>/discord</code>, <code>/website</code>, <code>/playtime</code>, <code>/seen</code>, and the <code>/sethome</code>, <code>/delhome</code>, <code>/homes</code>, <code>/home &lt;name&gt;</code> shortcuts.</li>
+      <li>Teleport commands can no longer land you inside a base you can't build in.</li>
+      <li>The world is now 10,000 blocks in every direction.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.31 – v0.1.32</span><span class="tagline">Card Deposits, fragments and the Card Tree</span></div>
+    <ul class="steps-list">
+      <li>New: <strong>Card Deposits</strong> — purple crystal blocks on the surface that pay out cards at mob odds and fragments otherwise, and regrow after mining.</li>
+      <li>New: <strong>fragments</strong>, a per-tier crafting currency, and the <strong>Card Tree</strong> (<code>/cardtree</code>): eleven nodes that unlock crafting of rarer and rarer cards.</li>
+      <li>Fixed: mined deposits vanishing instead of turning grey.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.30</span><span class="tagline">Season phases</span></div>
+    <ul class="steps-list">
+      <li>New: the season clock. Three two-week phases that decide which card tiers can drop, with the endgame at the end. <code>/season</code> shows where we are, and so does the server list.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.29</span><span class="tagline">Polish</span></div>
+    <ul class="steps-list">
+      <li>The server-list title fades blue to purple. The Cheeseburger drops, crafts and eats like a normal food again, with its old texture through the optional server resource pack.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.26 – v0.1.28</span><span class="tagline">Lethality</span></div>
+    <ul class="steps-list">
+      <li>New tier: <span class="r-lethality">Lethality</span>, and its first card, <strong>#52 Reverse Totem of Dying</strong> — the totem that kills your killer. Only two exist in the world.</li>
+      <li>Task 5 is revealed as soon as tasks 1–3 are done. Operator tools for testing binders.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.23 – v0.1.25</span><span class="tagline">Every card does something, and the lag guards</span></div>
+    <ul class="steps-list">
+      <li>All fifty regular cards now have an effect when cast — ore, mobility, defence, sabotage and tracking, in the spirit of Greed Island.</li>
+      <li>Anti-lag: same-type mobs stack into one that splits as it takes hits, redstone that ticks too fast freezes for 30 seconds, dropped items merge and cap per chunk, vehicle caps, oversized-item screening on join, and non-ASCII sign spam is refused.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.20 – v0.1.22</span><span class="tagline">Copies and Task 5</span></div>
+    <ul class="steps-list">
+      <li>You can hold several copies of the same card; the rarity sets the cap. Duplicates are trade stock.</li>
+      <li>Task 5: own one card of each rarity. Reward: a random Exotic.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.18 – v0.1.19</span><span class="tagline">Coins, /trade and the Trade card</span></div>
+    <ul class="steps-list">
+      <li>New: coins (<code>/bal</code>, <code>/pay</code>) and <code>/trade</code>, a face-to-face trade screen for items and coins.</li>
+      <li>New: card trading through the <strong>Trade card (#18)</strong> — a nearby-player picker, give-and-want selection, both parties confirm, caps respected.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.16 – v0.1.17</span><span class="tagline">Cards drop</span></div>
+    <ul class="steps-list">
+      <li>Mobs drop blank cards by rarity, 5% down to 0.05%. Picking one up identifies it and files it in your binder; summon it out with a five-minute return timer.</li>
+      <li>The treasure is unique in the world and re-enters the drop pool only when destroyed, cast or stolen. <code>/book</code> stays sealed until tasks 1–3 are done.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.14 – v0.1.15</span><span class="tagline">Claim shape</span></div>
+    <ul class="steps-list">
+      <li>A claim now protects 20 blocks above and 20 below the Core, not the full height of the world.</li>
+      <li>Cores can't be placed within 100 blocks of world spawn.</li>
+    </ul>
+
+    <div class="patch-version"><span class="ver">v0.1.12 – v0.1.13</span><span class="tagline">Server-side only</span></div>
+    <ul class="steps-list">
+      <li>The mod now runs entirely on the server. Players join with vanilla Minecraft 1.21.11 — nothing to install. Ally management moved from the Core's screen to <code>/raidcore ally</code>.</li>
+    </ul>
 
     <div class="patch-version"><span class="ver">v0.1.11</span><span class="tagline">Task 1 pool trimmed</span></div>
     <ul class="steps-list">
       <li>Task 1 now draws from <strong>12 mobs instead of 31</strong>, dropping the rare and biome-locked spawns so nobody is handed a 500-kill goal they can barely find.</li>
       <li><strong>Friendly:</strong> cow, pig, sheep, chicken, donkey. <strong>Hostile:</strong> zombie, skeleton, creeper, spider, pillager, drowned. <strong>Enderman</strong> stays at its reduced 250 goal.</li>
-      <li>Assignments are locked at first join, so anyone already carrying a removed mob keeps it.</li>
     </ul>
 
     <div class="patch-version"><span class="ver">v0.1.10</span><span class="tagline">The Card Binder</span></div>
@@ -803,92 +1165,77 @@
       <li>New: the <strong>card binder</strong>. Type <strong>/book</strong> to open a 52-slot album holding cards #0–#50 plus one treasure card.</li>
       <li>Four rarities — <strong>Rare</strong> (blue), <strong>Legendary</strong> (purple), <strong>Exotic</strong> (red) and the single <strong>Treasure</strong> card (gold). Missing cards show as grey "???" slots.</li>
       <li><strong>Task 4</strong> is opening your binder for the first time — and its journal page stays scrambled into unreadable glyphs until tasks 1–3 are all done.</li>
-      <li>Card drop sources aren't in yet; operators can use <strong>/card grant &lt;0-51&gt; [player]</strong> in the meantime.</li>
       <li>Fixed: the journal no longer asks anyone to kill "500 Sheeps".</li>
     </ul>
 
     <div class="patch-version"><span class="ver">v0.1.9</span><span class="tagline">Task 3</span></div>
     <ul class="steps-list">
       <li>Task 3 is live and identical for every player: <strong>wear a full set of netherite armour</strong> — all four pieces at once. Trims and enchantments make no difference.</li>
-      <li>The journal now carries a Task 3 page, crossed out the moment you suit up. Tasks 4–6 remain sealed.</li>
     </ul>
 
     <div class="patch-version"><span class="ver">v0.1.8</span><span class="tagline">Task pool complete &amp; the Cheeseburger</span></div>
     <ul class="steps-list">
       <li>Task 2's pool is now complete, rolling at its final rates: 5% world extremes, 25% flowers, 10% Nether sleep, 20% fishing, 20% foods, 20% trees.</li>
-      <li>New: <strong>catch every variety of fish with a rod</strong> — with a journal checklist showing what's left. Only rod catches count.</li>
-      <li>New: <strong>craft every type of food</strong> — also with a checklist. The food must be crafted, not bought or looted.</li>
-      <li>New: <strong>cut down 400 trees</strong>, with a running counter. A tree counts once when its base log falls, so height doesn't matter.</li>
-      <li>New item: the <strong>Cheeseburger</strong> — 1 cooked steak + 1 bread + 1 gold ingot. At 8 nutrition and 15.2 saturation it's the most filling food in the game, just above the golden carrot.</li>
+      <li>New: <strong>catch every variety of fish with a rod</strong>, <strong>craft every type of food</strong>, and <strong>cut down 400 trees</strong>, each with a journal checklist or counter.</li>
+      <li>New item: the <strong>Cheeseburger</strong> — 1 cooked steak + 1 bread + 1 gold ingot. At 8 nutrition and 15.2 saturation it's the most filling food in the game.</li>
     </ul>
 
     <div class="patch-version"><span class="ver">v0.1.7</span><span class="tagline">The Task Journal</span></div>
     <ul class="steps-list">
-      <li>Every player now receives <strong>six locked-in tasks</strong> on first join, recorded in a Task Journal book. Completed tasks get crossed out; rewards are bulleted in purple under each task. <strong>/journaltasks</strong> reissues the book once per hour.</li>
-      <li>Task 1: kill 500 of a randomly-assigned surface mob (no slimes or cave spiders; Enderman is a reduced 250).</li>
-      <li>Task 2 (rolled per player): reach the world roof and the lowest block, collect every flower, or sleep in the Nether — that last one comes with a single no-explosion bed charge, after which beds are vanilla again.</li>
-      <li>Completing Task 2 unlocks the <strong>Lucky Dice</strong> — a new item whose powers are still a secret.</li>
-      <li>Tasks 3–6 show as "not yet revealed" and will arrive in a future update, along with Task 1's reward.</li>
+      <li>Every player now receives <strong>six locked-in tasks</strong> on first join, recorded in a Task Journal book. <strong>/journaltasks</strong> reissues the book once per hour.</li>
+      <li>Task 1: kill 500 of a randomly-assigned surface mob. Task 2 (rolled per player): reach the world roof and the lowest block, collect every flower, or sleep in the Nether. Completing Task 2 unlocks the <strong>Lucky Dice</strong>.</li>
     </ul>
 
     <div class="patch-version"><span class="ver">v0.1.6</span><span class="tagline">Cleanup &amp; the Mona Lisa</span></div>
     <ul class="steps-list">
-      <li>The Base Core and Charging Stand now drop themselves when mined with any pickaxe — previously both broke slowly and were destroyed with nothing returned.</li>
-      <li>A Code Pad now pops off and drops itself when the chest it guards is broken, instead of floating in the air guarding nothing.</li>
-      <li>Double chests are now fully guarded by a single Code Pad — picklocking the other half no longer bypasses the pad.</li>
-      <li>EMP raid mode now only drains charge while you're inside someone else's active claim — forgetting it on no longer empties the battery.</li>
-      <li>The Charging Stand now undocks the EMP when right-clicked with anything in hand, not just an empty hand.</li>
-      <li>New: the <strong>Mona Lisa</strong> is a placeable 2×3 painting — an original pixel-art rendition. It joins the random pool whenever you place a painting with room for 2×3.</li>
+      <li>The Base Core and Charging Stand now drop themselves when mined with any pickaxe. A Code Pad pops off and drops itself when the chest it guards is broken. Double chests are fully guarded by a single Code Pad.</li>
+      <li>EMP raid mode now only drains charge while you're inside someone else's active claim.</li>
+      <li>New: the <strong>Mona Lisa</strong> is a placeable 2×3 painting — an original pixel-art rendition.</li>
     </ul>
 
-    <div class="patch-version"><span class="ver">v0.1.5</span><span class="tagline">Stalker Steve</span></div>
+    <div class="patch-version"><span class="ver">v0.1.4 – v0.1.5</span><span class="tagline">Code Pad cleanup</span></div>
     <ul class="steps-list">
-      <li>New: <strong>Stalker Steve</strong> — a toggleable jump-scare for server admins. <strong>/stalker on &lt;player&gt;</strong> assigns one, <strong>/stalker off &lt;player&gt;</strong> removes it (op only).</li>
-      <li>At random intervals (1–3 minutes) a Steve — the genuine vanilla player model — appears beyond a 3-chunk radius, hiding behind a tree, wall, or cliff edge, barely peeking out, silently facing his target.</li>
-      <li>Keep him in your line of sight for 2 continuous seconds and he vanishes. He's invulnerable, silent, and never saved with the world.</li>
+      <li>Code Pads can be mined off by the claim owner and drop themselves. Raiders can no longer break a Code Pad using the EMP bypass — the only way through is an Lhack hack.</li>
     </ul>
 
-    <div class="patch-version"><span class="ver">v0.1.4</span><span class="tagline">Code Pad cleanup</span></div>
+    <div class="patch-version"><span class="ver">v0.1.1 – v0.1.3</span><span class="tagline">Code Pads &amp; Lhacks</span></div>
     <ul class="steps-list">
-      <li>Code Pads can now be mined off by the claim owner (and allies) with any pickaxe, and drop themselves as an item — previously they broke slowly and were destroyed with no drop.</li>
-      <li>Raiders can no longer break a Code Pad using the EMP raid-mode bypass. The pad is protected like the chest it guards — the only way through is an Lhack hack.</li>
-    </ul>
-
-    <div class="patch-version"><span class="ver">v0.1.3</span><span class="tagline">Charging Stand fix</span></div>
-    <ul class="steps-list">
-      <li>Fixed the docked EMP on the Charging Stand flickering between visible and invisible (and appearing to spin) about 5 times per second. The docked EMP now stays visible and floats gently as intended.</li>
-      <li>If you played an earlier version, run <strong>/kill @e[type=minecraft:item_display]</strong> once after updating to clean up stray invisible display entities the old bug left behind — charging stands recreate their own displays automatically.</li>
-    </ul>
-
-    <div class="patch-version"><span class="ver">v0.1.2</span><span class="tagline">Visual fixes</span></div>
-    <ul class="steps-list">
-      <li>Fixed the docked EMP disappearing from the Charging Stand after reloading the world, until the game noticed and respawned it a few seconds later.</li>
-      <li>Shrunk the Code Pad's physical size to 1/8 of its previous volume — a small centered keypad panel instead of a full-face plate.</li>
-    </ul>
-
-    <div class="patch-version"><span class="ver">v0.1.1</span><span class="tagline">Code Pads &amp; Lhacks</span></div>
-    <ul class="steps-list">
-      <li>Added the Code Pad — a placeable panel that locks a chest down harder than standard protection. Picklocks don't work on a Code-Pad-guarded chest.</li>
-      <li>Added the Lhack — crafted from a Picklock ringed with diamonds and a netherite ingot on top. Load it onto your EMP to hack Code Pads: a 5-second hold with a progress bar and a 3% fail chance.</li>
-      <li>Picklock and Lhack charges are now separate standalone pools on the EMP, independent of the raid-mode charge timer.</li>
-      <li>Cores can now only be placed within 10 blocks of the surface, in any dimension.</li>
-      <li>The Nether roof (above the bedrock ceiling) is now off-limits — players who reach it are teleported back to their last safe position.</li>
+      <li>Added the Code Pad — a placeable panel that locks a chest down harder than standard protection — and the Lhack that hacks it: a 5-second hold with a progress bar and a 3% fail chance.</li>
+      <li>Picklock and Lhack charges are separate pools on the EMP. Cores can only be placed within 10 blocks of the surface. The Nether roof is off-limits.</li>
+      <li>Fixed the docked EMP flickering and disappearing on the Charging Stand.</li>
     </ul>
 
     <div class="patch-version"><span class="ver">v0.1.0</span><span class="tagline">First release</span></div>
     <ul class="steps-list">
-      <li>The Core: place it, feed it iron, and it claims and protects a 3×3 chunk area — blocks, containers, and friendly mobs — with an ally list managed from its menu.</li>
+      <li>The Core: place it, feed it iron, and it claims and protects a 3×3 chunk area — blocks, containers, and friendly mobs — with an ally list.</li>
       <li>The EMP: a handheld raiding device that bypasses block protection while its charge lasts, with a raid siren and a red alert flash on the victim's Core.</li>
-      <li>The Charging Stand: docks one EMP to slowly recharge it, shows the device floating on top, and accepts dyes to recolor it.</li>
-      <li>The Picklock: loaded into a docked EMP, each charge opens one protected chest without breaking it.</li>
+      <li>The Charging Stand docks one EMP to slowly recharge it and accepts dyes to recolor it. The Picklock, loaded into a docked EMP, opens one protected chest per charge.</li>
     </ul>
   </section>
 
 </main>
 
 <footer>
-  Raid Core · player's manual
+  Raid Core · XA SMP · player's manual
 </footer>
 
+<script>
+  (function () {
+    var btn = document.getElementById("playNow");
+    if (!btn) return;
+    var ip = "mc.alexharman1.com";
+    var label = btn.textContent;
+    function done(ok) {
+      btn.textContent = ok ? "Copied - paste into Add Server" : "Address: " + ip;
+      btn.classList.add("copied");
+      setTimeout(function () { btn.textContent = label; btn.classList.remove("copied"); }, 3500);
+    }
+    btn.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ip).then(function () { done(true); }, function () { done(false); });
+      } else { done(false); }
+    });
+  })();
+</script>
 </body>
 </html>
